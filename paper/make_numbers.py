@@ -663,6 +663,76 @@ def main():
             f"Middle vs.\\ New Script within traditions (bal.) & {num(g['n'])} & {pct(g['balanced_acc'])} \\\\",
         ])
 
+    # ---- E13 groupings without labels (run_groupings.py) and E14 scribes (run_scribes.py)
+    e13p = os.path.join(RES, MAIN, "E13_report.json")
+    if os.path.exists(e13p):
+        g = load(MAIN, "E13_report.json")
+        sg = f"{MAIN}/E13_report.json"
+        put("G.texts", num(g["texts"]), f"{sg} texts")
+        k = g["konkordanz"]
+        put("G.konk.found", num(k["found"]), f"{sg} konkordanz.found")
+        put("G.konk.samecth", pct(k["same_cth_number"]), f"{sg} konkordanz.same_cth_number")
+        put("G.konk.samesection", pct(k["same_section"]), f"{sg} konkordanz.same_section")
+        names = {"traditions": "Ritual and festival traditions", "genre_reference": "\\quad genre, same manuscripts",
+                 "genre": "Genre (CTH section), whole corpus", "genre_sub": "\\quad CTH subsection",
+                 "genre_konkordanz": "\\quad section of the Konkordanz CTH", "composition": "Composition (CTH number)",
+                 "script_date": "Script date", "scribe": "Scribe", "scribal_line": "\\quad family line",
+                 "scribal_circle": "\\quad scribal circle"}
+        rows = []
+        for lab, disp in names.items():
+            if lab not in g["E13"]:
+                continue
+            e = g["E13"][lab]
+            key = lab.replace("_", "")
+            put(f"G.{key}.n", num(e["n"]), f"{sg} E13.{lab}.n")
+            put(f"G.{key}.k", num(e["classes"]), f"{sg} E13.{lab}.classes")
+            for sp in ("signs", "words", "both", "categories"):
+                put(f"G.{key}.{sp}", f"{e[sp]['ami']:.2f}", f"{sg} E13.{lab}.{sp}.ami")
+                put(f"G.{key}.{sp}.ari", f"{e[sp]['ari']:.2f}", f"{sg} E13.{lab}.{sp}.ari")
+                put(f"G.{key}.{sp}.p", pfmt(e[sp]["p"]), f"{sg} E13.{lab}.{sp}.p")
+            cell = lambda sp: f"{e[sp]['ami']:.2f}" + ("" if e[sp]["p"] < 0.05 else "$^{\\dagger}$")
+            rows.append(f"{disp} & {num(e['n'])} & {num(e['classes'])} & {cell('signs')} & {cell('words')} & {cell('categories')} \\\\")
+        table("groupings", rows)
+
+    e14p = os.path.join(RES, MAIN, "E14_report.json")
+    if os.path.exists(e14p):
+        s = load(MAIN, "E14_report.json")
+        ss = f"{MAIN}/E14_report.json"
+        a = s["E14a"]
+        for f in ("signed_in_tlhdig", "from_book", "from_konkordanz", "with_min_words", "named", "scribes",
+                  "book_konkordanz_same_scribe", "book_konkordanz_compared", "book_names_filled_from_konkordanz",
+                  "scribes_2plus", "mss_of_scribes_2plus", "mss_sharing_composition_with_same_scribe"):
+            put(f"S.{f.replace('_', '')}", num(a[f]), f"{ss} E14a.{f}")
+        put("S.lines", num(len(a["lines"])), f"{ss} E14a.lines")
+        put("S.circles", num(len(a["circles"])), f"{ss} E14a.circles")
+        rows = []
+        disp = {"scribe": "Scribe", "line": "Family line", "circle": "Scribal circle"}
+        for lev, res in s["E14b"].items():
+            for sp, r in res.items():
+                base = f"S.{lev}.{sp}"
+                for f in ("acc", "majority", "null_free", "null_within_composition", "null_within_genre"):
+                    put(f"{base}.{f.replace('_', '')}", pct(r[f]), f"{ss} E14b.{lev}.{sp}.{f}")
+                for f in ("p_free", "p_within_composition", "p_within_genre"):
+                    put(f"{base}.{f.replace('_', '')}", pfmt(r[f]), f"{ss} E14b.{lev}.{sp}.{f}")
+                put(f"{base}.n", num(r["n"]), f"{ss} E14b.{lev}.{sp}.n")
+                put(f"{base}.k", num(r["classes"]), f"{ss} E14b.{lev}.{sp}.classes")
+            r = res["both"]
+            rows.append(f"{disp[lev]} & {num(r['n'])} & {num(r['classes'])} & {pct(r['majority'])} & {pct(r['null_within_composition'])} & {pct(res['signs']['acc'])} & {pct(res['words']['acc'])} & {pct(r['acc'])} \\\\")
+        table("scribes", rows)
+        for lev, res in s["E14c"].items():
+            for layer, r in res.items():
+                put(f"S.{lev}.layer.{layer}", pct(r["acc"]), f"{ss} E14c.{lev}.{layer}.acc")
+        d = s["E14d"]
+        put("S.mantel.n", num(d["manuscripts"]), f"{ss} E14d.manuscripts")
+        for sp in ("signs", "words", "both", "categories"):
+            for v in ("free", "within_genre", "no_same_composition"):
+                put(f"S.mantel.{sp}.{v.replace('_', '')}", f"{d[sp][v]['r']:.2f}", f"{ss} E14d.{sp}.{v}.r")
+                put(f"S.mantel.{sp}.{v.replace('_', '')}.p", pfmt(d[sp][v]["p"]), f"{ss} E14d.{sp}.{v}.p")
+            for lv, val in d[sp]["mean_distance_by_level"].items():
+                put(f"S.dist.{sp}.{lv}", f"{val:.2f}", f"{ss} E14d.{sp}.mean_distance_by_level.{lv}")
+            for lv, val in d[sp]["pairs_by_level"].items():
+                put(f"S.pairs.{lv}", num(val), f"{ss} E14d.{sp}.pairs_by_level.{lv}")
+
     # ---- R1 robustness: spellings only, with the manuscripts that have no word analyses
     r1p = os.path.join(RES, MAIN, "R1_spellings_only.json")
     if os.path.exists(r1p):

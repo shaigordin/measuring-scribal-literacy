@@ -1,0 +1,410 @@
+{
+  "texts": 9855,
+  "konkordanz": {
+    "found": 9256,
+    "same_cth_number": 0.981,
+    "same_section": 0.994
+  },
+  "E13": {
+    "traditions": {
+      "n": 1642,
+      "classes": 10,
+      "signs": {
+        "ami": 0.423,
+        "ami_min": 0.408,
+        "ami_max": 0.433,
+        "ari": 0.246,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.006,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.409,
+        "ami_min": 0.385,
+        "ami_max": 0.432,
+        "ari": 0.236,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.008,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.44,
+        "ami_min": 0.429,
+        "ami_max": 0.451,
+        "ari": 0.254,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.008,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.201,
+        "ami_min": 0.199,
+        "ami_max": 0.203,
+        "ari": 0.128,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.005,
+        "p": 0.005
+      }
+    },
+    "genre_reference": {
+      "n": 1642,
+      "classes": 4,
+      "signs": {
+        "ami": 0.244,
+        "ami_min": 0.226,
+        "ami_max": 0.266,
+        "ari": 0.107,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.004,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.192,
+        "ami_min": 0.174,
+        "ami_max": 0.207,
+        "ari": 0.118,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.004,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.233,
+        "ami_min": 0.226,
+        "ami_max": 0.238,
+        "ari": 0.113,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.005,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.099,
+        "ami_min": 0.099,
+        "ami_max": 0.099,
+        "ari": 0.066,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.005,
+        "p": 0.005
+      }
+    },
+    "genre": {
+      "n": 9855,
+      "classes": 13,
+      "signs": {
+        "ami": 0.371,
+        "ami_min": 0.368,
+        "ami_max": 0.377,
+        "ari": 0.179,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.355,
+        "ami_min": 0.35,
+        "ami_max": 0.362,
+        "ari": 0.186,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.379,
+        "ami_min": 0.374,
+        "ami_max": 0.39,
+        "ari": 0.192,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.298,
+        "ami_min": 0.29,
+        "ami_max": 0.304,
+        "ari": 0.2,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      }
+    },
+    "genre_sub": {
+      "n": 9855,
+      "classes": 40,
+      "signs": {
+        "ami": 0.366,
+        "ami_min": 0.357,
+        "ami_max": 0.371,
+        "ari": 0.105,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.003,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.348,
+        "ami_min": 0.343,
+        "ami_max": 0.351,
+        "ari": 0.107,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.002,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.386,
+        "ami_min": 0.38,
+        "ami_max": 0.394,
+        "ari": 0.115,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.002,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.284,
+        "ami_min": 0.282,
+        "ami_max": 0.285,
+        "ari": 0.087,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.002,
+        "p": 0.005
+      }
+    },
+    "genre_konkordanz": {
+      "n": 9255,
+      "classes": 13,
+      "signs": {
+        "ami": 0.372,
+        "ami_min": 0.369,
+        "ami_max": 0.384,
+        "ari": 0.179,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.353,
+        "ami_min": 0.348,
+        "ami_max": 0.355,
+        "ari": 0.189,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.382,
+        "ami_min": 0.379,
+        "ami_max": 0.384,
+        "ari": 0.187,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.297,
+        "ami_min": 0.287,
+        "ami_max": 0.304,
+        "ari": 0.198,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      }
+    },
+    "composition": {
+      "n": 7761,
+      "classes": 508,
+      "signs": {
+        "ami": 0.319,
+        "ami_min": 0.313,
+        "ami_max": 0.324,
+        "ari": 0.106,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.002,
+        "p": 0.0196
+      },
+      "words": {
+        "ami": 0.318,
+        "ami_min": 0.316,
+        "ami_max": 0.322,
+        "ari": 0.108,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.002,
+        "p": 0.0196
+      },
+      "both": {
+        "ami": 0.342,
+        "ami_min": 0.34,
+        "ami_max": 0.343,
+        "ari": 0.117,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.002,
+        "p": 0.0196
+      },
+      "categories": {
+        "ami": 0.187,
+        "ami_min": 0.184,
+        "ami_max": 0.191,
+        "ari": 0.049,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.003,
+        "p": 0.0196
+      }
+    },
+    "script_date": {
+      "n": 8447,
+      "classes": 3,
+      "signs": {
+        "ami": 0.025,
+        "ami_min": 0.025,
+        "ami_max": 0.025,
+        "ari": -0.003,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.005,
+        "ami_min": 0.005,
+        "ami_max": 0.005,
+        "ari": -0.001,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.025,
+        "ami_min": 0.024,
+        "ami_max": 0.03,
+        "ari": -0.003,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.011,
+        "ami_min": 0.011,
+        "ami_max": 0.011,
+        "ari": 0.026,
+        "null_ami_mean": 0.0,
+        "null_ami_max": 0.001,
+        "p": 0.005
+      }
+    },
+    "scribe": {
+      "n": 83,
+      "classes": 26,
+      "signs": {
+        "ami": 0.224,
+        "ami_min": 0.158,
+        "ami_max": 0.264,
+        "ari": 0.136,
+        "null_ami_mean": 0.001,
+        "null_ami_max": 0.109,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.237,
+        "ami_min": 0.202,
+        "ami_max": 0.277,
+        "ari": 0.14,
+        "null_ami_mean": 0.003,
+        "null_ami_max": 0.099,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.251,
+        "ami_min": 0.23,
+        "ami_max": 0.272,
+        "ari": 0.155,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.1,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.122,
+        "ami_min": 0.085,
+        "ami_max": 0.142,
+        "ari": 0.068,
+        "null_ami_mean": 0.002,
+        "null_ami_max": 0.127,
+        "p": 0.01
+      }
+    },
+    "scribal_line": {
+      "n": 94,
+      "classes": 13,
+      "signs": {
+        "ami": 0.182,
+        "ami_min": 0.143,
+        "ami_max": 0.21,
+        "ari": 0.103,
+        "null_ami_mean": 0.001,
+        "null_ami_max": 0.072,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.185,
+        "ami_min": 0.14,
+        "ami_max": 0.211,
+        "ari": 0.111,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.084,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.189,
+        "ami_min": 0.148,
+        "ami_max": 0.225,
+        "ari": 0.097,
+        "null_ami_mean": 0.002,
+        "null_ami_max": 0.081,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.107,
+        "ami_min": 0.067,
+        "ami_max": 0.146,
+        "ari": 0.049,
+        "null_ami_mean": -0.0,
+        "null_ami_max": 0.104,
+        "p": 0.005
+      }
+    },
+    "scribal_circle": {
+      "n": 94,
+      "classes": 6,
+      "signs": {
+        "ami": 0.204,
+        "ami_min": 0.12,
+        "ami_max": 0.287,
+        "ari": 0.121,
+        "null_ami_mean": -0.001,
+        "null_ami_max": 0.068,
+        "p": 0.005
+      },
+      "words": {
+        "ami": 0.177,
+        "ami_min": 0.127,
+        "ami_max": 0.201,
+        "ari": 0.094,
+        "null_ami_mean": 0.003,
+        "null_ami_max": 0.077,
+        "p": 0.005
+      },
+      "both": {
+        "ami": 0.206,
+        "ami_min": 0.159,
+        "ami_max": 0.248,
+        "ari": 0.101,
+        "null_ami_mean": 0.001,
+        "null_ami_max": 0.089,
+        "p": 0.005
+      },
+      "categories": {
+        "ami": 0.057,
+        "ami_min": 0.044,
+        "ami_max": 0.084,
+        "ari": 0.051,
+        "null_ami_mean": 0.003,
+        "null_ami_max": 0.09,
+        "p": 0.0398
+      }
+    }
+  }
+}

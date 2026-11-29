@@ -79,6 +79,13 @@ for V in C A; do
   python3 run_join_model.py "$TOK" --run "$O" --xml "$XML" --cache "$DATA/konkordanz" --fetch --k 200 \
     --out "$O/joins" > "$O/joins/run.log"
 done
+# E13 groupings without labels and E14 scribes, on the main tokens (without restorations, filled).
+# The Konkordanz snapshots (scribe notes, current CTH numbers) are committed in labels/;
+# REFRESH_KONKORDANZ=1 rebuilds them from the pages run_join_model.py cached above.
+if [ "${REFRESH_KONKORDANZ:-0}" = 1 ]; then python3 -m qtm.scribes "$DATA/konkordanz" labels; fi
+O=${OUT}_literature_C_filled
+python3 run_groupings.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E13_run.log"                  # E13
+python3 run_scribes.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E14_run.log"                    # E14
 python3 compare_filled.py --main "${OUT}_literature_C" --filled "${OUT}_literature_C_filled" \
   --fill "$DATA/tokens_marks_filled.csv" > "${OUT}_literature_C_filled/comparison.txt"
 python3 run_unicode.py "$DATA/tokens_F.csv" --xml "$XML" --run "${OUT}_literature_C_filled" > "${OUT}_literature_C_filled/U_run.log"

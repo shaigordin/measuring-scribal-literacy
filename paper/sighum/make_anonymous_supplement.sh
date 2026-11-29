@@ -16,10 +16,12 @@ CODE="reproduce_paper.sh requirements.txt qtm/__init__.py qtm/assign.py qtm/corp
   run_experiments.py run_hypotheses.py run_openset.py run_attribution.py run_profiles.py run_wordclass.py
   run_spellings_only.py stats_corpus.py run_case.py run_known_joins.py run_join_model.py run_join_candidates.py
   run_unicode.py ediana_cluwian.py fill_lemmas.py compare_filled.py check_hfr_conventions.py run_senses.py
-  check_gloss_wordnet.py review_wordclass.py make_release.py summarise_bins.py run_dating.py"
+  check_gloss_wordnet.py review_wordclass.py make_release.py summarise_bins.py run_dating.py
+  qtm/genres.py qtm/scribes.py run_groupings.py run_scribes.py"
 LABELS="cth701_labels.csv cth701_labels.source.txt konkordanz_meta.csv konkordanz_meta.source.txt
   konkordanz_joins_duplicates.csv known_joins_pages.json gloss_lexicon.tsv sense_rules.csv title_pairs.csv
-  word_fixes.csv wordclass_corrections.csv wordclass_audit.csv"
+  word_fixes.csv wordclass_corrections.csv wordclass_audit.csv
+  scribes_stbot59.csv scribe_aliases.csv konkordanz_scribes.csv konkordanz_scribes.source.txt konkordanz_cth.csv"
 # results the paper reads (make_numbers.py), shipped so a rerun can be compared with them
 R=results; M=$R/tlhdig04_literature_C_filled; A=$R/tlhdig04_literature_A_filled; U=$R/tlhdig04_literature_C
 RUN="report.json E7_report.json E8_report.json E9_report.json E10_report.json E11_report.json R1_spellings_only.json
@@ -30,7 +32,7 @@ RESULTS="$R/tlhdig04/report.json $U/E10_report.json $U/E10c_signatures_in_contes
   $M/comparison.json $M/U_unicode.json $R/hfr_conventions.json $R/senses/senses.json $R/wordnet_check/wordnet_check.json
   $R/wordclass_audit_scores.json $R/wordclass_confidence.json $R/wordclass_examples.csv $R/wordclass_rule_changes.csv
   $R/wordclass_rule_changes_akk_logograms.csv $R/wordclass_rule_changes_hfr.csv $R/wordclass_rule_changes_audit.csv
-  $M/bin_placements.json"
+  $M/bin_placements.json $M/E13_report.json $M/E13_agreement.csv $M/E14_report.json $M/E14_signed_manuscripts.csv"
 for f in $RUN; do RESULTS="$RESULTS $M/$f $A/$f"; done
 P=paper
 PAPER="make_numbers.py make_case_figures.py make_case_marks.py traditions.csv figures/make_archive_map.py
