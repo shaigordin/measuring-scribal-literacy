@@ -43,6 +43,8 @@ Run in this order by `orphans/reproduce_paper.sh`; each can also be run alone (s
 | `run_wordclass.py` | each word category alone and the text without it (E8) | `E8_report.json` |
 | `run_spellings_only.py` | the method with spellings only, without word classes | `R1_spellings_only.json` |
 | `run_dating.py` | script date (Old, Middle, New Script, from the Konkordanz) as a rival explanation: labels shuffled within period, one period at a time, across periods (E12) | `E12_report.json` |
+| `run_groupings.py` | clusters the manuscripts without labels and compares the clusters with traditions, genre (CTH sections, also the Konkordanz's CTH numbers), compositions, script date and scribes (E13) | `E13_report.json`, `E13_agreement.csv` |
+| `run_scribes.py` | signed manuscripts: placement by scribe, family line and circle, layers, and prosopographical against textual distance (Mantel test) (E14) | `E14_report.json`, `E14_signed_manuscripts.csv` |
 | `stats_corpus.py` | corpus counts | `corpus_stats.json` |
 | `run_case.py` | one manuscript in detail: similarities, margin, decisive words (worked examples) | `case/case_*.json` |
 | `run_known_joins.py`, `run_join_model.py` | joins and duplicates named in the Konkordanz: where they rank; a re-ranking model (appendix) | `known_joins/`, `joins/` |
@@ -61,7 +63,8 @@ Run in this order by `orphans/reproduce_paper.sh`; each can also be run alone (s
 `qtm/` holds the shared code: `assign.py` (centroids, similarity, margin), `features.py`
 (tf-idf features), `groups.py` (the reference traditions), `wordclass.py` and `senses.py`
 (word categories and meaning rules), `layers.py` (writing layers), `corpus.py`, `pieces.py`,
-`konkordanz.py` (reading the Konkordanz). `tests/` checks the bracket parser.
+`konkordanz.py` (reading the Konkordanz), `genres.py` (the sections of the CTH catalogue), `scribes.py`
+(signed manuscripts and their prosopographical distance). `tests/` checks the bracket parser.
 
 ## What each dataset is
 
@@ -73,6 +76,9 @@ Hand-made inputs in `orphans/labels/`:
 | `sense_rules.csv` | context rules for glosses with several meanings, each with evidence, dictionary reference and who decided it |
 | `word_fixes.csv`, `title_pairs.csv`, `wordclass_corrections.csv` | corrections to the word-class rules: titles and divine names read as one agent or deity, single words |
 | `wordclass_audit.csv` | a random sample of words with the expert's verdict on their class |
+| `scribes_stbot59.csv` | the list of Empire period manuscripts with scribal signatures in Hittite Scribal Circles (StBoT 59, 2015, §2.2), transcribed: scribe, supervisor, father, and the section of the book's prosopography |
+| `scribe_aliases.csv` | Konkordanz writings of scribal names (often logographic) matched to the book's names, each with its basis |
+| `konkordanz_scribes.csv`, `konkordanz_cth.csv` | Konkordanz snapshots: scribes named in the notes, and the CTH number the Konkordanz gives each publication |
 | `cth701_labels.csv`, `konkordanz_meta.csv`, `konkordanz_joins_duplicates.csv`, `known_joins_pages.json` | Konkordanz snapshots (CTH 701 subgroups, find data and script dates, joins and duplicates), with access dates in the `.source.txt` files |
 
 Results in `orphans/results/`:
