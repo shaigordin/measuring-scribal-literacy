@@ -37,6 +37,10 @@
 %% marks text not yet drafted in this version
 \newcommand{\todraft}[1]{\textit{[#1]}}
 
+%% standard dictionary abbreviations (the bibliography lists each under its abbreviation)
+\defcitealias{chd}{CHD}\defcitealias{cad}{CAD}\defcitealias{cda}{CDA}
+\defcitealias{tischler2001hhw}{HHW}\defcitealias{tischler1977heg}{HEG}
+
 \title{Orphans and Archetypes: Quantitative Tradition Mapping\\ for Fragmentary Hittite Texts}
 
 \author{Anonymous submission}
@@ -45,24 +49,21 @@
 \maketitle
 
 \begin{abstract}
-Scholars sort the texts of the past into groupings: compositions, genres, cultic traditions,
-scribal schools, periods. Each grouping is a hypothesis, and each broken text raises the same
-question: does it fit one of them, which one, and what is the evidence? I study this question on
-Hittite, the oldest attested Indo-European language, whose clay tablets from Bronze Age Anatolia
-survive mostly as fragments. Thousands of fragments belong to no known composition. I present
-Quantitative Tradition Mapping (QTM), an open-set and explainable method that places such a
-fragment in one of \Q{trad.countword} ritual and festival traditions defined in the scholarship.
-It counts only what is visible on the tablet, abstains when a margin calibrated on fragments of
-the same size is not reached, and splits every decision exactly over the words that make it. It
-returns \Q{E1.both.acc} of held-out manuscripts to their tradition, places \Q{E5.assigned} of
-\Q{corpus.orphans_used} unassigned fragments at an expected precision of \Q{E2.precision}, and
-ranks candidate parallels, duplicates and joins for each. Traditions are recognised by whom and
-what a text names, hardly by how it is spelled. Clustering the whole corpus without labels
-shows which groupings the texts follow by themselves: traditions most, then genre and
-composition, scribes less, script date hardly at all. Scribes are recognised beyond the texts
-they copied, though far less reliably than traditions, and in a prosopography of signed tablets,
-scribes who were more closely related write more alike. The method turns orphaned fragments into hypotheses a
-philologist can check, and it can test any predefined grouping of a fragmentary corpus.
+Ancient texts are sorted into categories: compositions, genres, textual traditions, scribal
+schools, periods. Each category is a hypothesis, and every broken text raises the question whether
+it fits one, which one, and on what evidence. I study this question on Hittite, whose clay tablets
+from Bronze Age Anatolia contain thousands of fragments that cannot easily be placed in a known
+composition. I present Quantitative Tradition Mapping (QTM), an open-set and explainable
+attribution method for very short, damaged texts. It counts only signs visible on the tablet,
+abstains when a margin calibrated on fragments of the same size cannot be reached, and splits
+every decision exactly over the words that decide it. QTM places \Q{E1.both.acc} of held-out
+manuscripts back in their known ritual or festival tradition, and places anew \Q{E5.assigned} of
+\Q{corpus.orphans_used} unassigned fragments at an expected precision of \Q{E2.precision}, with
+candidate parallels, duplicates and joins for each. Traditions are recognised by diagnostic words,
+much less by scribal habits. Clustered without labels, the corpus follows traditions first, then
+genres, compositions and scribes, and only rarely the date of the script. For NLP and ancient
+language processing, QTM offers attribution with abstention and exact explanations for texts of a
+few words, and a way to test any predefined category of a fragmentary corpus.
 \end{abstract}
 
 %% ==========================================================================================
@@ -71,83 +72,85 @@ philologist can check, and it can test any predefined grouping of a fragmentary 
 \section{Introduction}
 \label{sec:intro}
 
-Hittite is the oldest attested Indo-European language. It was written in cuneiform in central
+Hittite is the oldest attested Indo-European language, written in cuneiform in central
 Anatolia (modern Turkey) from the 16th to the early 12th century BCE. Most texts come from the
 archives of the capital Ḫattuša (modern Boğazköy), with smaller archives at the sites of Šapinuwa,
-Šamuḫa, Tapikka and Šarišša \citep{klinger2022writing,vandenhout2020literacy}. These archives are
-multilingual. Besides Hittite they hold texts in Luwian, Palaic, Hattian, Hurrian, Akkadian and
-Sumerian, and words of an Indo-Aryan language \citep{yakubovich2022peoples,vandenhout2020literacy};
-a ninth language, named after the land of Kalašma, was published only recently
-\citep{rieken2024kalasma}. Much of this variety is found in rituals and festivals. The Hittites
-recorded and collected them from Kizzuwatna in the southeast, from Arzawa in the west and from
-northern Syria. Each tradition kept its own gods, specialists and ritual language. Together they
-show how the cultures of the region interacted through cultic knowledge and religious texts.
+Šamuḫa, Tapikka and Šarišša (Figure~\ref{fig:fragment}a; \citealp{klinger2022writing,vandenhout2020literacy}).
+Some 30,000 tablets and fragments survive, most of them small pieces. For more than a century
+epigraphists and historians have fitted them together like puzzle pieces through joins, duplicates
+and parallel passages. TLH\textsuperscript{dig}, the digital edition of the Hethitologie-Portal
+Mainz, now makes the corpus machine-readable \citep{tlhdig04}. Its release 0.4 holds
+\Q{tlh.texts} manuscripts with about \Q{tlh.words} million words. Alongside Hittite, much of these
+texts are multilingual, recording Luwian, Palaic, Hattian, Hurrian, Akkadian and Sumerian, and
+words of an Indo-Aryan language
+\citep{yakubovich2022peoples,vandenhout2020literacy}.\footnote{A ninth language, named after the
+land of Kalašma, was published only recently \citep{rieken2024kalasma}.} Much of this variety is
+found in rituals and festivals, recorded and collected from Kizzuwatna in the southeast, from
+Arzawa in the west and from northern Syria (Figure~\ref{fig:fragment}a). Each tradition kept its
+own gods, specialists and ritual language, exhibiting the transfer of cultic knowledge through
+religious texts. The formulaic, specialised, and repetitive nature of many of these kinds of
+texts, together with their fragmentary state hinders their ongoing reconstruction, so for many of
+the fragments there remains the problem of attribution.
 
-These texts reach us broken. Some 30,000 tablets and fragments survive, most of them small pieces.
-For more than a century epigraphists and historians have fitted them together like puzzle pieces
-through joins, duplicates and parallel passages. TLH\textsuperscript{dig}, the digital edition of the
-Hethitologie-Portal Mainz, now makes the corpus machine-readable \citep{tlhdig04}. Its release 0.4
-holds \Q{tlh.texts} manuscripts with about \Q{tlh.words} million words.
-
-\paragraph{Fitting a text to a grouping.}
-Scholars read a fragment by placing it in a grouping: a composition, a genre, a cultic tradition,
-a scribal circle or a period. Each grouping is a hypothesis, and each fragment asks whether it fits
-one, which one, and on what evidence. Two fields answer this for one kind of grouping each.
-Stemmatics traces the copies of one work, its \term{witnesses}, back to a lost \term{archetype}
-through shared errors \citep{maas1958textual,trovato2014lachmann}, now also computationally
-\citep{barbrook1998phylogeny,roos2009stemmatology}. Stylometry attributes a text to its author by
-the frequencies of habits a writer does not control \citep{burrows2002delta,stamatatos2009survey},
-and knows that genre can mask them \citep{kestemont2012crossgenre}. A Hittite ritual tradition
-fits neither model. It is not one work with one tree of copies: Hittitology has rarely aimed at an
-\textit{Urtext} \citep[39f.]{christiansen2011methoden}, and variants could arise from memorisation
-as well as copying \citep{marcuson2016memorization}. Nor is it an author: many scribes copied and
-re-edited its compositions \citep{gordin2015scribal}. I therefore take a tradition's archetype to
-be the vocabulary, formulae and foreign-language recitation its manuscripts share, and each
-manuscript a witness to part of it. Content should then mark the archetype, and writing habits
-the scribe of the witness.
+\paragraph{Fitting a text to a category.}
+Scholars place texts in different categories, such as a composition, a genre, a cultic tradition,
+a scribal circle, or a period. To operationalize this process, this paper treats each text
+placement as a question: which category fits best and on what evidence? Two theoretical approaches
+help us formulate an answer. Stemmatics traces the copies of one work, its \term{witnesses}, back
+to a lost \term{archetype} through shared errors
+\citep{maas1958textual,barbrook1998phylogeny,roos2009stemmatology,trovato2014lachmann}. Stylometry
+attributes a text to its author by the frequencies of habits a writer does not control
+\citep{burrows2002delta,stamatatos2009survey}, and recognizes that genre can mask them
+\citep{kestemont2012crossgenre}. A Hittite ritual tradition fits neither model. It is not one work
+with one tree of copies, and Hittitology has rarely aimed at an \textit{Urtext}
+\citep[39f.]{christiansen2011methoden}, for which variants could arise from memorisation as well
+as copying \citep{marcuson2016memorization}. Nor is it about author identification: many scribes
+copied and re-edited Hittite compositions \citep{gordin2015scribal}. I therefore take a
+tradition's archetype to be the vocabulary, formulae and foreign-language recitation its
+manuscripts share, and each manuscript a witness to part of it. Content should then mark the
+archetype, and writing habits the scribe of the witness.
 
 Laroche's \textit{Catalogue des textes hittites} \citep{laroche1971catalogue}, kept up to date
-online \citep{cthportal}, gave every composition a number and an assignment: rituals in one
+online \citep{cthportal}, gave every composition a number and a placement: rituals in one
 block, festivals in another, Hattian, Luwian and Hurrian texts in blocks of their own. Fragments
 that could not be assigned went into residual groups or ``bins'': \CTH{470} ``fragments of
 rituals'' (\Q{rel.470.texts} manuscripts in TLH\textsuperscript{dig}), \CTH{500} ``fragments of Kizzuwatna rituals''
 (\Q{rel.500.texts}), \CTH{670} ``fragments of festivals'' (\Q{rel.670.texts}) and \CTH{832}
 ``fragments of various content'' (\Q{rel.832.texts}). Every manuscript is a fragment of some text, but most can be
 placed through a known composition. I call a fragment that no composition claims an
-\term{orphan}. I study the \CTH{470} fragments and the \Q{orph.ebo_texts} small fragments that
-TLH\textsuperscript{dig} edits under the siglum EBo in detail, and place the other bins as a
-test (Section~\ref{sec:data}). Figure~\ref{fig:fragment} shows one of them.
+\term{orphan}. I study in detail the \CTH{470} fragments and the \Q{orph.ebo_texts} small fragments
+that TLH\textsuperscript{dig} edits under the siglum EBo, and place the other bins as a
+test (Section~\ref{sec:data}). Figure~\ref{fig:fragment}(b)--(d) shows one of them.
 
-A philologist places a fragment by moving from coarse to fine. A \term{parallel} is a close
-passage in another composition or recension; a \term{duplicate} is another copy of the same text;
-a \term{join} is another piece of the same tablet. Each step needs more shared text, except the
-join, which must be shown on the tablets. Most orphans have no known parallel. Computation offers
-another route, and it starts one step earlier, at the tradition. Simply put, it treats
-placement as attribution: can the words on a fragment point to a known cultic tradition? Attribution has two
-known weak points. It becomes less reliable the shorter the text is \citep{eder2015size}, and a
-method that must choose among fixed candidates always chooses one, even when the right answer is
-not among them \citep{koppel2011wild}. A placement is also useful only if a philologist can check
-it.
+A philologist places a fragment by moving from a rough parallel to an exact join of a text. A
+\term{parallel} is a close passage in another composition or recension; a \term{duplicate} is
+another copy of the same text; a \term{join} is another piece of the same tablet. Each step needs
+more shared text, except the join, which must be shown on the tablets. Most orphans have no known
+parallel, so we start one step earlier, at the tradition. Since we treat placement as a problem of
+attribution, we must account for its two known weak points: It becomes less reliable the shorter
+the text is \citep{eder2015size}, and a method that must choose among fixed candidates always
+chooses one, even when the right answer is not among them \citep{koppel2011wild}. A placement is
+also useful only if an expert can corroborate it.
 
-A useful attribution method should therefore meet three demands: it is tested on manuscripts whose
-tradition is known, it shows the words each decision rests on, and it can answer ``undecided''
-when the evidence is too thin. \citet{gordin2025matters} took a first step with an unsupervised
-stylometric mapping of about 1,000 Hurrian and Luwian festival manuscripts. This paper develops
-that approach into an assignment method that meets the three demands (Figure~\ref{fig:case}),
-which I call Quantitative Tradition Mapping (QTM), and compares the traditions with the other
-groupings of the corpus. Its main contributions are:
+Our attribution method for Hittite texts should therefore meet three criteria: it is tested on
+manuscripts whose tradition is known, it shows the words each decision rests on, and it can
+answer ``undecided'' when the evidence is too thin. \citet{gordin2025matters} took a first step in
+this direction with an unsupervised stylometric mapping of about 1,000 Hurrian and Luwian festival
+manuscripts. This paper develops that approach into an assignment method that meets the three
+criteria (Figure~\ref{fig:case}), which I call Quantitative Tradition Mapping (QTM), and compares
+the traditions with the other groupings of the corpus. Its main contributions are:
 \begin{enumerate}
-  \item an open-set placement method for very short, damaged texts. Only what is visible on the
-    tablet is counted, and the method abstains below a margin calibrated on fragments of the same
-    size (Section~\ref{sec:method});
-  \item an explanation of every decision: its margin splits exactly over the words that make it, so a
-    placement becomes a philological and historical argument that can be checked
+  \item an open-set placement method for very short, damaged texts, counting only visible signs
+    on the tablet. The method abstains below a margin calibrated on fragments of the same size
+    (Section~\ref{sec:method});
+  \item every decision can be explained: its margin splits exactly over the words that decide, so
+    a placement becomes a philological and historical argument that can be verified
     (Section~\ref{sec:decision});
   \item a dataset of placements for every manuscript of Laroche's residual bins, \Q{rel.all.placed}
     of \Q{rel.all.texts}, among them \Q{E5.assigned} of the \Q{corpus.orphans_used} orphans that
     can be scored, each with its diagnostic words and its candidate parallels, duplicates and
     joins (Sections~\ref{sec:orphans}--\ref{sec:joins});
-  \item a comparison of groupings: which ones the texts follow without labels (traditions, genre,
+  \item a comparison of attribution into categories: which ones the texts follow without labels (traditions, genre,
     composition, scribe, script date), and a test of a scribal prosopography against spelling
     (Section~\ref{sec:groupings}). Traditions are recognised by content; scribes are recognised less
     well, and related scribes write more alike.
@@ -159,16 +162,15 @@ scribes and date.
 %% ==========================================================================================
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\linewidth]{case_sighum.pdf}
-  \caption{The worked example: the orphan \C{txtid} (filed under \CTH{\C{filed}} in TLH\textsuperscript{dig} 0.4)
-    from its text to its placement, counting only what is visible on the tablet. (1) The words that
-    count, tinted by word category (dashed: a low-confidence or unclear class; grey: not counted;
+  \includegraphics[width=0.96\linewidth]{case_sighum.pdf}
+  \caption{The QTM pipeline through a worked example: the orphan \C{txtid} (filed under \CTH{\C{filed}} in TLH\textsuperscript{dig} 0.4)
+    from its text to its placement, counting only signs visible on the tablet. (1) The words that
+    count, highlighted by word category (dashed: a low-confidence or unclear class; grey: not counted;
     $\emptyset$: a sign not on the tablet). (2) Each word becomes a word-form feature and
     sign-sequence features, weighted by tf-idf. (3) Cosine similarity to the centroid of each
     tradition. (4) The lead of the nearest tradition over the runner-up, against the calibrated
     margin. (5) The lead split over the features that make it. (6) The same split on the text, and
-    the closest single manuscripts as leads for the philologist. All values are generated from the
-    experiment outputs.}
+    the closest single manuscripts as leads for the philologist.}
   \label{fig:case}
 \end{figure*}
 
@@ -176,7 +178,7 @@ scribes and date.
 \label{sec:related}
 
 \paragraph{Ritual and festival traditions in the catalogue.}
-Laroche sorted by genre first and by language second. Later scholarship defines a ritual tradition
+Laroche's CTH sorted Hittite texts by genre first and by language second. Later scholarship defines a ritual tradition
 by the origin of its practitioners, its cult and its ritual language, so one tradition can be
 scattered over several CTH ranges. The ritual of the Kizzuwatnean Old Woman Maštigga, for
 instance, is filed under the named practitioners at \CTH{404}, not with the Kizzuwatna rituals at
@@ -190,26 +192,30 @@ project (HFR), into edition modules such as the Luwian and the Palaic festivals
 
 \paragraph{Clusters of the festival texts.}
 \citet{gordin2025matters} represented about 1,000 Hurrian and Luwian festival manuscripts by the
-tf-idf weights of their words, found three clusters (\citeyear[109f.]{gordin2025matters}), and
+tf-idf weights of their words. They identified three clusters, and
 compared them with four geographic and cultural spheres that summarise earlier attributions: two
 Hurrian traditions (Kizzuwatna--Lower Land and Syro-Mesopotamian), the Luwian cult centres, and a
-group with mixed cultic elements (\citeyear[Table~3]{gordin2025matters}). Since the study called
+group with mixed cultic elements. Since the study called
 this grouping schematic, I treat the spheres as hypotheses and test them
 (Section~\ref{sec:recovery}).
 
 \paragraph{Attribution and cuneiform.}
 Hittite spelling habits vary with date, school and individual
-\citep{gordin2015scribal,weeden2011logograms,vandenhout2009dating,waal2015diplomatics}. From
-stylometry I take frequency-based representations and held-out evaluation
-\citep{juola2008authorship}, from open-set recognition the rejection of a sample that fits no
-candidate \citep{scheirer2013openset}. Machine
-learning on cuneiform has addressed transliteration and translation
-\citep{gordin2020reading,gutherz2023translating,yavasan2025clay},
-language identification \citep{jauhiainen2019cuneiform}, matching fragments to known compositions
-by sign sequences \citep{simonjetz2024reconstruction}, and palaeography \citep{yugay2024stylistic}.
-Fragment matching finds only a known text, and all these studies choose among fixed candidates. I
-know of no study that places Hittite fragments, or any other cuneiform texts, in textual or
-cultural traditions by their content, or that marks an assignment as undecided.
+\citep{gordin2015scribal,weeden2011logograms,vandenhout2009dating,waal2015diplomatics}. This
+makes spelling a useful clue to where a text comes from. Relevant previous studies from stylometry
+that fit in this context, are those on frequency-based representations and held-out evaluation
+\citep{juola2008authorship}, and work on pattern recognition regarding uncertain attribution of
+text samples \citep{scheirer2013openset}. More specifically, earlier work on cuneiform has used
+machine learning for transliteration \citep{gordin2020reading} and translation
+\citep{gutherz2023translating,yavasan2025clay}, identify language and dialect
+\citep{jauhiainen2019cuneiform}, date tablets by their shape \citep{kapon2024shaping}, and sort
+sign forms by script style \citep{yugay2024stylistic}. For Hittite, images have been used to
+assign stele fragments to their cities \citep{kayikci2026stele} and to tell apart two scribal
+hands on one tablet \citep{kohmoto2025cnn}. \citet{simonjetz2024reconstruction} link cuneiform
+fragments in the eBL dataset to known Babylonian compositions and to other fragments by shared
+sign sequences. All the other classification studies use a fixed set of classes, and they are not
+designed to leave texts unassigned. No other study places Hittite fragments in textual or cultural
+traditions by their content, or marks an assignment as undecided.
 
 %% ==========================================================================================
 \section{Data}
@@ -221,54 +227,58 @@ layers. The \term{transliteration} is the editors' reading. It marks the state o
 (preserved, damaged, restored, lost), logograms and determinatives, and gives a normalised form of
 each word \citep[8]{hfrannotation}. The \term{cuneiform} layer renders each line in Unicode,
 without word division. The \term{analysis}, made by the HFR tool \citep{hfr}, gives each word a
-lemma, a German dictionary gloss and a form. Most analyses are automatic. Some files are
-\textit{pre-validated}: an expert annotator inspected the automatic analyses and selected one
-\citep[14]{hfrbasiscorpus}. This is the case for most festival manuscripts of the reference
-(\Q{prev.fest.n} of \Q{prev.fest.of}) but rarely for the ritual manuscripts (\Q{prev.rit.n} of
+lemma, a German dictionary gloss and a form. Most analyses are automatic, but some are
+\textit{pre-validated}: expert annotators inspected the automatic analyses and selected one
+\citep[14]{hfrbasiscorpus}. This is the case for most festival manuscripts of known traditions
+(\Q{prev.fest.n} of \Q{prev.fest.of}) but less for ritual manuscripts (\Q{prev.rit.n} of
 \Q{prev.rit.of}) or the orphans (\Q{prev.orph.n} of \Q{corpus.orphans_used}).
-Placement reads only the transliteration. The analysis serves the word categories
-(Section~\ref{sec:method}) and decides which words have a normalised form. Where it is missing, as
-for the Luwian rituals, a word takes the lemma TLH\textsuperscript{dig} gives the same spelling elsewhere in the
-corpus, if all occurrences agree, or the single lemma that the Digital Philological-Etymological
-Dictionary of the Minor Anatolian Corpus Languages gives a Luwian spelling \citep{ediana}. Each
-filled lemma records the passage it was taken from. The \term{reference manuscripts} are the
-manuscripts of the compositions that define each tradition (Table~\ref{tab:traditions}); they are
-the known examples against which fragments are compared, and each needs at least 17 legible words
-\citep{gordin2025matters}.
+
+Placement uses only the transliteration layer. The editors' morphological analysis gives each word
+its lemma, and the word categories (Section~\ref{sec:method}) are built on these lemmas. Some words
+have no analysis. This is often the case in the Luwian rituals. Such a word takes the lemma that
+TLH\textsuperscript{dig} gives the same spelling elsewhere in the corpus, but only if all those
+occurrences agree. For a Luwian spelling, it takes the unique lemma given in the Digital
+Philological-Etymological Dictionary of the Minor Anatolian Corpus Languages \citep{ediana}. Each
+filled lemma records the passage it comes from.
+
+Each tradition is defined by a set of compositions (Table~\ref{tab:traditions}), whose manuscripts
+are termed \term{reference manuscripts}. They are the known examples against which every fragment
+is compared. Each must have at least 17 legible words \citep{gordin2025matters}.
 
 \paragraph{Damage and restoration.}
 TLH\textsuperscript{dig} prints the editors' restorations next to what survives on a tablet. Since restorations are
 often made from a duplicate, counting them could bias the placement of a fragment towards an
 editor's reconstruction. HFR's critical editions likewise keep the composite text apart from each
-tablet's transliteration \citep[6, 12]{hfrkritisch}. I thus count only what is visible on the tablet. A word counts if
+tablet's transliteration \citep[6, 12]{hfrkritisch}. I thus count only the signs visible on the tablet. A word counts if
 at least half its signs survive, or if the same word survives at least half-preserved elsewhere in
 the same text. Sign sequences never span a missing sign. This text (\term{without restorations})
-is used throughout; the editors' full text (\term{with restorations}) serves as a comparison. Results for
-both are in the supplementary material.
+is used throughout; the editors' full text (\term{with restorations}) serves as a comparison. Results
+are in the supplementary material.
 
 \paragraph{Orphans.}
-An orphan differs from other fragments in that no composition claims it: a fragment of a known
-composition is placed by its parallels, an orphan has none. I study two groups of orphans.
+A fragment of a known composition is placed by its parallels, whereas an orphan differs from
+other fragments in that it has not known composition. I study two groups of orphans.
 \CTH{470} is the bin for rituals, the genre whose traditions the method models, and the EBo
 fragments are new in TLH\textsuperscript{dig} and have never been assigned. \CTH{500} is already
 assigned to Kizzuwatna, and its fragments are placed like the unclaimed rituals of
 \CTH{390}--469 (below). The fragments of \CTH{670} and \CTH{832} are placed as well, as a test of the
 catalogue's own bins (Section~\ref{sec:orphans}). Orphans number
 \Q{orph.orphans_total} in all; \Q{corpus.orphans_used} of them have at least five legible words
-and are scored, with a median of \Q{corpus.orphan_median} words. Orphans never enter the reference.
+and are scored, with a median of \Q{corpus.orphan_median} words. Orphans are never used as
+reference manuscripts.
 
 \paragraph{Reference traditions.}
-The \Q{trad.countword} traditions come from the studies that argued for them
-(Table~\ref{tab:traditions}). The Hurrian festival groups follow \citet[Table~3]{gordin2025matters}.
-Its Luwian group is split as HFR splits it, and HFR's Palaic festivals are added \citep{hfr}. The
+\Q{trad.Countword} ritual and festival traditions are identified in Hittite cuneiform scholarship
+(Table~\ref{tab:traditions}). The Hurrian festival groups follow its use in
+\citet[Table~3]{gordin2025matters}. The Luwian group is split as HFR splits it, and HFR's Palaic festivals are added \citep{hfr}. The
 ritual traditions are the Kizzuwatna rituals as delimited by \citet{miller2004studies}; the
-western rituals, that is, the augur rituals \citep{bawanypeck2005auguren} and those whose colophon
+western rituals, namely, the augur rituals \citep{bawanypeck2005auguren} and those whose colophon
 names Arzawa or Ḫapalla; the Luwian rituals of Puriyanni and Kuwattalla \citep{yakubovich2023luwili};
-and the Hattian cult layer of \citet{klinger1996hattische}. The Ambazzi rituals show Luwian
+and the Hattian cult layer \citep{klinger1996hattische}. The Ambazzi rituals show Luwian
 influence but no stated link to Arzawa \citep{christiansen2006ambazzi}. They stay outside the
 reference and are tested separately (Section~\ref{sec:recovery}). Two more sets are placed like
-orphans: the rituals of \CTH{390}--469 that no study claims, and \CTH{500}, a running list of
-Kizzuwatna fragments. For \CTH{701}, the subgroups of \citet{salvini1986chs} serve as partial
+orphans: the rituals of \CTH{390}--469, that are not in any comprehensive study, and \CTH{500}, a
+bin for Kizzuwatna fragments. For \CTH{701}, the subgroups of \citet{salvini1986chs} serve as partial
 ground truth.
 
 \begin{table*}[t]
@@ -293,8 +303,8 @@ ground truth.
 \section{Method}
 \label{sec:method}
 
-The method has four steps: represent, compare, decide or abstain, and explain.
-Figure~\ref{fig:case} follows one orphan, \C{txtid}, through all four with its actual values.
+The method has four steps: represent, compare, decide or abstain, and explain. All four are
+detailed using real values in Figure~\ref{fig:case} for the orphan \C{txtid}.
 
 \paragraph{Representing a text.}
 Every manuscript is represented in two ways \citep{salton1988weighting}. The word space holds
@@ -307,20 +317,20 @@ found in fewer than two manuscripts are dropped.
 Each tradition is represented by the normalised centroid of its manuscripts. A fragment is
 compared with every centroid by cosine similarity. It is placed in the nearest tradition only if
 its lead over the runner-up, the \term{margin}, is large enough. I set this threshold on held-out
-data, not by hand. Reference manuscripts are cut into random windows of 3 to 40 words, as short as
+data (not by hand). Reference manuscripts are cut into random windows of 3 to 40 words, as short as
 the orphans, and the threshold is the smallest margin at which these windows reach
-\Q{E2.precision} precision. \C{txtid} is nearest to the \C{topshort} and well above the threshold,
-so it is placed. The words that decide are the logograms of the AZU priest, the offering and the
-table, and \C{nn.mode} of its five nearest manuscripts belong to his rituals
-(Figure~\ref{fig:case}, panel 6). To my knowledge no study has assigned this fragment
-\citep[46f.]{roszkowska2007kbo44}, so the link is a new proposal for the philologist to test.
+\Q{E2.precision} precision. \C{txtid}, for example, is nearest to \C{topshort} and well above the
+threshold, so it is assigned. The words that decide are the logograms of the AZU priest, the offering and the
+table, and \C{nn.mode} of its five nearest manuscripts belong to these rituals
+(Figure~\ref{fig:case}, panel 6). To my knowledge, this fragment is still unassigned
+\citep[46f.]{roszkowska2007kbo44}, so this is a new proposal for philologists to test.
 
 \paragraph{Explaining a decision.}
 Because cosine similarity of unit vectors is a dot product, the margin splits exactly into one term
 per feature, $x_f(c_{\mathrm{top},f}-c_{2,f})$, where $x$ is the fragment and $c$ the two
 centroids. Summing these terms by word category shows what a placement rests on. Listing the
-largest gives the words a philologist can check. Simply put, the method does not only say where a
-fragment belongs; it says why.
+largest provided us with words a philologist can verify. Simply put, the method does not only say
+where a fragment belongs, it also says why.
 
 \paragraph{Validation.}
 Each reference manuscript is removed from its own centroid and placed again
@@ -328,81 +338,34 @@ Each reference manuscript is removed from its own centroid and placed again
 tradition, and the same method with shuffled labels (200 permutations, which also give a
 $p$-value). A stricter test removes whole compositions (Section~\ref{sec:recovery}).
 
-\paragraph{Why only what is visible.}
-With restorations, the orphan KBo 57.54 goes to the Luwian rituals on the Old Woman,
+\paragraph{Why use only visible signs.}
+Following one example, with restorations, the orphan KBo 57.54 goes to the Luwian rituals of the Old Woman,
 \textsuperscript{MUNUS}ŠU.GI, a key title there, restored both times it appears; without them it
-stays unplaced. Of the \Q{AC.onlyA} orphans placed only with
+stays unassigned. Of the \Q{AC.onlyA} orphans assigned only with
 restorations, \Q{AC.onlyA.luwian} go to the Luwian rituals, and \Q{AC.onlyA.luwian.sugi} of these
 rest on a restored \textsuperscript{MUNUS}ŠU.GI. Counting restorations would let the editors'
 expectations place the fragments.
 
 \paragraph{Word categories.}
 Word categories play no part in placement; they show afterwards what a decision rests on. I use
-the categories of \citet[Table~4]{gordin2025matters} (agents, deities, function words, foreign
+the categories in \citet[Table~4]{gordin2025matters} (agents, deities, function words, foreign
 words, realia, verbs), group other nouns by meaning (places, nature, abstract nouns, adjectives,
-measures, numbers), and set colophon formulas aside. No word was classed by hand. Rules use the
+measures, numbers), and set colophon formulas aside. Words were not classed by hand. Rules use the
 determinative, the language tag and the morphological analysis \citep[13]{hfrbasiscorpus}; nouns
 are then classed by the German dictionary gloss of their lemma \citep[6f.]{hfrannotation}, unlike
 projection through aligned translations \citep{yousef2022alignment,yousef2023projection}. The
-gloss mapping was drafted with a language model and checked against the Open German WordNet
+gloss mapping was first drafted with a large language model (Claude Opus X, Anthropic, Nov.\ 2026)
+and then checked against the Open German WordNet
 \citep{siegel2021odenet}, by \Q{sense.rules} context rules checked in the dictionaries
-\citep{chd,cad,cda,tischler2001hhw,tischler1977heg}, and by an audit of \Q{wc.audit.n} words
-(\Q{wc.audit.after.corpus} correct). The list and the rules are released for correction.
+\citetext{\citetalias{chd}; \citetalias{cad}; \citetalias{cda}; \citetalias{tischler2001hhw};
+\citetalias{tischler1977heg}}, and by an audit of \Q{wc.audit.n} words
+(\Q{wc.audit.after.corpus} correct). The list and the rules are released for future control and revision.
 
-\section{Results}
-\label{sec:results}
-
-\subsection{Validation and fragment size}
-\label{sec:validation}
-The method returns most manuscripts to their tradition. Held out one at a time, \Q{E1.both.acc} of
-the reference manuscripts are placed correctly, against \Q{E1.both.majority} for the largest
-tradition and \Q{E1.both.null_mean} for shuffled labels. Recall ranges from \Q{trad.minrecall} to
-\Q{trad.maxrecall} (Table~\ref{tab:summary}); it is lowest for the Syro-Mesopotamian and the mixed
-Hurrian groups. Counting restorations changes little (\Q{A.E1.both.acc}).
-
-\begin{figure}[t]
+\begin{table*}[t]
   \centering
-  \begin{tikzpicture}
-    \begin{axis}[width=\columnwidth, height=46mm, xmode=log, log basis x=10,
-      xtick={3,5,10,17,25,40}, xticklabels={3,5,10,17,25,40}, xmin=3, xmax=40,
-      ymin=0, ymax=100, ytick={0,20,40,60,80,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
-      xlabel={legible words in the fragment}, font=\footnotesize,
-      legend style={at={(0.5,-0.32)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
-      legend cell align=left, grid=major, grid style={gray!20}]
-      \addplot[very thick, color={rgb,255:red,176;green,74;blue,46}, mark=*, mark size=1.2pt]
-        table[x=k, y=accC] {../generated/fragment_size.dat};
-      \addlegendentry{accuracy}
-      \addplot[very thick, color={rgb,255:red,46;green,106;blue,140}, mark=square*, mark size=1.2pt]
-        table[x=k, y=precC] {../generated/fragment_size.dat};
-      \addlegendentry{precision when placed}
-      \addplot[very thick, densely dashed, color={rgb,255:red,46;green,106;blue,140}]
-        table[x=k, y=placedC] {../generated/fragment_size.dat};
-      \addlegendentry{share placed}
-      \addplot[thin, color=gray, mark=o, mark size=1pt]
-        table[x=k, y=accA] {../generated/fragment_size.dat};
-      \addlegendentry{accuracy, with restorations}
-      \addplot[thin, dotted, color=black, domain=3:40] {100/\Q{trad.count}};
-      \addlegendentry{chance}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Fragment size: windows cut from held-out reference manuscripts, without restorations
-    unless marked. Accuracy counts every window; precision and share placed count only windows
-    whose lead passes the margin $\tau=\Q{E2.margin}$.}
-  \label{fig:size}
-\end{figure}
-
-Short fragments are harder, but not hopeless (Figure~\ref{fig:size}). Windows of three words are
-placed correctly about \Q{E2.both.k3} of the time, ten words \Q{E2.both.k10}, against a chance
-level of \Q{chance}. The margin is what makes short fragments usable. Above it, about half of the
-windows are placed, and \Q{E2.precision} of those are right. Inside \CTH{701}, the method also
-recovers the subgroups of \citet{salvini1986chs} well above chance (\Q{E3.both.acc} against
-\Q{E3.both.majority}).
-
-\begin{table}[t]
-  \centering
-  \footnotesize
-  \setlength{\tabcolsep}{2.5pt}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{24mm} rrrr >{\raggedright\arraybackslash}p{15mm}@{}}
+  \scriptsize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}l rrrr l@{}}
     \toprule
     Tradition & $n$ & recall & comp. & orph. & decided by \\
     \midrule
@@ -415,21 +378,42 @@ recovers the subgroups of \citet{salvini1986chs} well above chance (\Q{E3.both.a
     category that carries the largest share of the decision (Section~\ref{sec:decision}; not
     shown below ten correctly placed manuscripts).}
   \label{tab:summary}
-\end{table}
+\end{table*}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Validation and fragment size}
+\label{sec:validation}
+The method returns most manuscripts to their tradition. Held out one at a time, \Q{E1.both.acc} of
+the reference manuscripts are placed correctly, against \Q{E1.both.majority} for the largest
+tradition and \Q{E1.both.null_mean} for shuffled labels. Recall ranges from \Q{trad.minrecall} to
+\Q{trad.maxrecall} (Table~\ref{tab:summary}); it is lowest for the Syro-Mesopotamian tradition and the mixed
+Hurrian groups. Text restorations change little (\Q{A.E1.both.acc}).
+
+
+Short fragments are harder, but not hopeless (Figure~\ref{fig:size}). Windows of three words are
+placed correctly about \Q{E2.both.k3} of the time, ten words \Q{E2.both.k10}, against a chance
+level of \Q{chance}. The margin is what makes short fragments usable. Above it, about half of the
+windows are placed, and \Q{E2.precision} of those are right. Inside \CTH{701}, the method also
+recovers the subgroups of \citet{salvini1986chs} well above chance (\Q{E3.both.acc} against
+\Q{E3.both.majority}).
+
 
 \subsection{Testing scholarly groupings}
 \label{sec:recovery}
-Holding out single manuscripts flatters the method, because the other copies of the same
-composition stay in the reference. A stricter test removes a whole composition, rebuilds the
+Holding out single manuscripts overstates the method's accuracy, because other copies of the same
+composition stay among the reference manuscripts. A stricter test removes a whole composition, rebuilds the
 centroids, and asks whether the composition returns to the group scholarship assigned it to. This
 turns the method into a test of the groupings themselves. \Q{E10a.compositions_correct} of
 \Q{E10a.compositions} compositions return (Table~\ref{tab:summary}). The Hattian cult layer, the
 Ḫuwaššanna festivals, the Luwian rituals and the Kizzuwatna rituals are recovered as groups. The
 Hurrian festival groups and the Palaic festivals are not. Their manuscripts resemble each other
-because they share compositions, not because their compositions share a profile of their own. The
-rituals of the AZU priest, held out whole, go to the Kizzuwatna rituals: in content, they are
-Kizzuwatna rituals. I read a group that is not recovered as a claim these features do not support,
-not as one the evidence refutes.
+because they are copies of the same compositions. The different compositions of the tradition do
+not share a distinctive profile of spellings and word categories. The rituals of the AZU priest,
+held out whole, go to the Kizzuwatna rituals: in content, they are Kizzuwatna rituals. When a group
+is not recovered, this does not show that the group is wrong, but only that spellings and word
+categories provide no evidence for it.
 
 \paragraph{A contested attribution.}
 The Ambazzi rituals (\CTH{\Q{E10b.cths}}) have been read as western because of their Luwian
@@ -439,7 +423,7 @@ rituals ($p\Q{E10b.claim.p}$). The Kizzuwatna rituals remain nearer: the western
 plausible, not proven.
 
 \paragraph{Robustness.}
-Accuracy falls only slightly on spellings alone (Appendix~\ref{sec:spellings}). On
+Accuracy falls only slightly on spellings alone (Appendix~\ref{sec:spellings}). Tested on
 TLH\textsuperscript{dig}'s Unicode cuneiform, without the editors' readings or word division, it is
 \Q{UA.acc}, and all orphans placed by both versions go to the same tradition
 (Appendix~\ref{sec:unicode}). Nor do the placements reflect script date: labels shuffled only among
@@ -447,37 +431,41 @@ manuscripts of the same script period reach \Q{D.null.within} against \Q{D.acc},
 centroids place \Q{D.NStoold.acc} of the Old and Middle Script manuscripts
 (Appendix~\ref{sec:dating}).
 
-\subsection{What a placement rests on}
+\subsection{What identifies a tradition?}
 \label{sec:decision}
-Traditions differ in whom and what they name, not in how they spell. Every layer alone identifies a
-tradition well above chance (Table~\ref{tab:layers} in the appendix); foreign-language words do best. The decisive
-test concerns the words attested in more than one spelling. If spelling carried tradition beyond
-the word itself, keeping their spelling would beat collapsing it to the normalised form. It does
-not (\Q{E7.spelling.acc} against \Q{E7.collapsed.acc}). This is the line HFR's editions also draw
-between variants and mere spellings \citep[10f.]{hfrkritisch}. By word category, removing the
-function words changes nothing, while removing the foreign words or the agents costs most.
+Traditions differ in whom and what they name, not in how words are spelled. Each layer of evidence
+alone places manuscripts in their tradition well above chance, and foreign-language words perform
+best (Table~\ref{tab:layers} in the appendix). Spelling is tested directly on words that are
+attested in more than one spelling. If spelling marked a tradition beyond the choice of word,
+keeping these spellings should place manuscripts better than reducing each word to its normalised
+form. It does not: keeping them gives \Q{E7.spelling.acc} and reducing them gives
+\Q{E7.collapsed.acc}. HFR's editions make a similar distinction between textual variants and mere
+spellings \citep[10f.]{hfrkritisch}. Word categories point to the same conclusion. When one
+category at a time is removed, removing function words makes no difference, while removing foreign
+words or agents lowers accuracy the most.
 
+\paragraph{A placement's supporting evidence.}
+To see what a placement rests on, I split each decision into the share each word contributes. This
+answers an obvious worry: that common particles like \textit{nu} and other frequent words drive the
+result. They could weigh heavy in how similar a fragment is to every tradition, but little in the
+choice between two traditions. Words found in at least a quarter of the reference manuscripts make
+up \Q{E11b.common.similarity} of the similarity but only \Q{E11b.common.ref} of the decision,
+because every tradition's profile contains them. The decision rests above all on agents and deities
+(\Q{E11a.decision.agentsanddeities}), then on realia and foreign words. Each tradition has its own
+decisive category (Table~\ref{tab:summary}): realia for the Kizzuwatna rituals, and agents and
+deities for the festivals and the Hattian cult layer.
 
-\paragraph{Similarity is not decision.}
-The decomposition answers an obvious worry. The particle \textit{nu} and other frequent words weigh
-heavily in how similar a fragment is to every tradition. But they weigh little in the decision
-between two. Features found in at least a quarter of the reference make up \Q{E11b.common.similarity}
-of the similarity but only \Q{E11b.common.ref} of the decision, because every centroid shares them.
-The decision rests above all on agents and deities (\Q{E11a.decision.agentsanddeities}), then on
-realia and foreign words. Each tradition has its own decisive category (Table~\ref{tab:summary}):
-realia for the Kizzuwatna rituals, agents and deities for the festivals and the Hattian cult layer.
-
-A placement that rests mostly on common words is weak; every placement is released with its
-decomposition.
+A placement that rests mostly on common words is weak. Every placement is therefore released with
+the breakdown of its supporting evidence.
 
 \subsection{Orphans and the open set}
 \label{sec:orphans}
 The method places \Q{E5.assigned} of the \Q{corpus.orphans_used} orphans, \Q{E5.top.share} of them
 with the \Q{E5.top}. 
 
-\paragraph{Laroche's bins.} The other residual bins show how to read these placements, since the
-method is never told their genre (Table~\ref{tab:bins} in the appendix). Of the placed fragments
-of \CTH{500}, filed as Kizzuwatna rituals, \Q{rel.500.to_kizzuwatna_hurrian.share} go to the
+\paragraph{Reorganizing Laroche's bins.} The other residual bins show how to read these placements,
+since the method is never told their genre (Appendix Table~\ref{tab:bins}). Of the placed fragments
+in \CTH{500} (Kizzuwatna rituals), \Q{rel.500.to_kizzuwatna_hurrian.share} go to the
 Kizzuwatna rituals or the Hurrian groups, which confirms Laroche's filing from outside the
 reference. The festival fragments of \CTH{670} go to the festival traditions:
 \Q{rel.670.to_anatolian_festivals.share} to the Anatolian ones, most of them
@@ -488,7 +476,7 @@ reference. The festival fragments of \CTH{670} go to the festival traditions:
 origin.
 
 A fixed set of traditions always names one \citep{koppel2011wild}. Windows from \Q{E9.genres.count}
-other genres, such as myths and oracles, still pass the margin in \Q{E9.genres.placed.lo}--\Q{E9.genres.placed.hi}
+other Hittite genres, such as myths and oracles, still pass the margin in \Q{E9.genres.placed.lo}--\Q{E9.genres.placed.hi}
 of cases. Adding these genres as classes catches most of them, and flags \Q{E9.orph.outside} orphans
 that are closer to another genre; I release them as candidates for re-filing.
 
@@ -498,17 +486,17 @@ Counting restorations would place more orphans (\Q{A.E5.assigned}), mostly in th
 \subsection{Leads for parallels, duplicates and joins}
 \label{sec:joins}
 Once a tradition narrows the search, each fragment receives its five nearest compositions, as
-candidate parallels, and its twenty nearest manuscripts among the \Q{KJ.pool} of the release, as
+candidate parallels, and its twenty nearest manuscripts among the \Q{KJ.pool} texts of the release, as
 candidate duplicates or joins. A candidate is flagged when it shares at least half the fragment's
 words, spells every shared word the same way, and shares a two-word phrase.
 \Q{rel.orph.with_match_candidates} orphans have at least one flagged candidate. On the
 \Q{KJ.duplicate.pairs} duplicate pairs of the Konkordanz, the partner is the nearest manuscript in
 \Q{KJ.duplicate.top1.share} of cases and among the twenty nearest in
-\Q{KJ.duplicate.top20.share}; the checks flag \Q{KJ.duplicate.top20pass} of these. Joins lie beyond
-what shared words can show: two pieces of one tablet share context but rarely text, so the partner
+\Q{KJ.duplicate.top20.share}; the checks flag \Q{KJ.duplicate.top20pass} of these. Joins are beyond
+what shared words can provide: two pieces of one tablet share context but rarely text, so the partner
 ranks far lower (\Q{KJ.join.top20} of \Q{KJ.join.pairs} among the twenty nearest;
-Appendix~\ref{sec:joinmodel}). The lists are leads, not findings: a join needs physical evidence
-on the tablets.
+Appendix~\ref{sec:joinmodel}). The lists are leads, not findings, since a physical join needs
+verification using the tablets themselves.
 
 \subsection{Other groupings: genre, scribes and date}
 \label{sec:groupings}
@@ -523,7 +511,7 @@ Table~\ref{tab:groupings}).
 
 \paragraph{Scribes.}
 \citet[52--73]{gordin2015scribal} lists the signed manuscripts of the Empire period and places
-each scribe in a family line and a circle; the Konkordanz adds later colophons
+each scribe in a family line and a circle; the Konkordanz adds more identified colophons
 (Appendix~\ref{sec:groupingsapp}). Of \Q{S.mssofscribes2plus} manuscripts by \Q{S.scribes2plus}
 scribes, the method returns \Q{S.scribe.both.acc} to their scribe, against
 \Q{S.scribe.both.nullwithincomposition} with labels shuffled among copies of the same composition
@@ -549,19 +537,22 @@ needs a reference class for the state festivals.
 The results support the division set up in the introduction, with one qualification. The
 archetype of a tradition is recognised by content, above all by whom and what a text names, and the
 texts follow the traditions more closely than any other grouping. The scribe of a witness leaves a
-fainter mark, in his words as much as in his spellings, and related scribes write more alike. The
+weaker signal, in his words as much as in his spellings, yet related scribes write more alike. The
 two levels can be told apart because they cut across each other: a scribe copied several
 traditions, and a tradition was copied by many scribes. QTM can thus test any predefined
-grouping of a fragmentary corpus.
+grouping of a fragmentary cuneiform corpus.
 
 \paragraph{Conclusion.}
-Computation cannot read a broken tablet for the philologist, but it can compare a fragment with
-every manuscript of every tradition at once, say with a measured error when the evidence is too
-thin, and show the words a placement rests on. It turns orphans into hypotheses that can be checked. From about ten legible words, the names of gods,
-specialists and objects point to the tradition a fragment came from.
+Computation cannot read a broken tablet philologically, but it can compare a fragment with every
+manuscript of every tradition at once, say with a measured error when the evidence is too thin,
+and show the supporting evidence a text attribution rests on. It turns orphans into hypotheses that
+can be verified. Placements are mostly based on what the Hittite scribes themselves recorded,
+especially practitioners, deities and ritual objects, so the method places orphans in the archive
+of Ḫattuša as the Empire curated it. Here we are taking a first step into computational aided
+reconstruction of Hittite textual histories.
 
 \section*{Limitations}
-The study rests on one digital edition, whose analyses are mostly automatic, and on lemmas
+The study rests on one kind of digital edition for each text, whose analyses are mostly automatic, and on lemmas
 transferred from the same spelling, which assumes one lemma per spelling. Several traditions are
 small (the smallest has \Q{trad.smallest.n} manuscripts). The traditions come from the literature:
 the method tests them but cannot find a new one. The meaning classes rest on a model-drafted gloss
@@ -569,15 +560,15 @@ mapping, checked against WordNet and on a sample, not in full. The candidate par
 are tested only on pairs the Konkordanz records; how many flagged candidates are false is not
 measured. Dates are script dates of the copies, not of the compositions, and for the small
 festival groups date and tradition cannot be separated (Appendix~\ref{sec:dating}). Every
-placement and every candidate is a hypothesis to verify on the tablet. The scribal test rests on
+placement and every candidate is a hypothesis to be later verified with close reading. The scribal test rests on
 \Q{S.mssofscribes2plus} signed manuscripts, most of them festival texts of the late Empire, and
-the Konkordanz's writings of scribal names were matched to the book's by hand.
+the Konkordanz's writings of scribal names were matched to \citet{gordin2015scribal} by hand.
 
 \section*{Ethics statement}
 The corpus is openly licensed. A language model (Claude, Anthropic) was used to write and run the
 analysis code, to draft the gloss list and the context rules described in
 Section~\ref{sec:method}, to draft the text and to check the references. The author reviewed all of
-it and takes responsibility for the content. \todraft{Author to confirm this statement.}
+it and takes full responsibility for the content.
 
 \bibliography{../references}
 
@@ -718,7 +709,7 @@ the late Empire, so these results describe one period and one part of the corpus
 \begin{table}[h]
   \centering\footnotesize
   \setlength{\tabcolsep}{2.5pt}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{33mm} rr rrr@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{30mm} rr rrr@{}}
     \toprule
     Grouping & mss. & classes & spell. & words & categ. \\
     \midrule
@@ -787,6 +778,41 @@ for a join but does not tell a join from a duplicate; that needs physical eviden
   \label{tab:joins}
 \end{table}
 
+
+
+\section{Fragment size}
+\label{sec:sizeapp}
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=\columnwidth, height=46mm, xmode=log, log basis x=10,
+      xtick={3,5,10,17,25,40}, xticklabels={3,5,10,17,25,40}, xmin=3, xmax=40,
+      ymin=0, ymax=100, ytick={0,20,40,60,80,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
+      xlabel={legible words in the fragment}, font=\footnotesize,
+      legend style={at={(0.5,-0.32)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
+      legend cell align=left, grid=major, grid style={gray!20}]
+      \addplot[very thick, color={rgb,255:red,176;green,74;blue,46}, mark=*, mark size=1.2pt]
+        table[x=k, y=accC] {../generated/fragment_size.dat};
+      \addlegendentry{accuracy}
+      \addplot[very thick, color={rgb,255:red,46;green,106;blue,140}, mark=square*, mark size=1.2pt]
+        table[x=k, y=precC] {../generated/fragment_size.dat};
+      \addlegendentry{precision when placed}
+      \addplot[very thick, densely dashed, color={rgb,255:red,46;green,106;blue,140}]
+        table[x=k, y=placedC] {../generated/fragment_size.dat};
+      \addlegendentry{share placed}
+      \addplot[thin, color=gray, mark=o, mark size=1pt]
+        table[x=k, y=accA] {../generated/fragment_size.dat};
+      \addlegendentry{accuracy, with restorations}
+      \addplot[thin, dotted, color=black, domain=3:40] {100/\Q{trad.count}};
+      \addlegendentry{chance}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Fragment size: windows cut from held-out reference manuscripts, without restorations
+    unless marked. Accuracy is computed over all windows. Precision is computed only over the windows
+    that are placed, meaning those where the top tradition leads the next by more than
+    $\tau=\Q{E2.margin}$. Coverage is the share of windows that are placed.}
+  \label{fig:size}
+\end{figure}
 
 
 \end{document}

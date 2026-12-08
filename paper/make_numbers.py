@@ -119,6 +119,7 @@ def main():
     words = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
              9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
     put("trad.countword", words.get(len(trad), len(trad)), "qtm/groups.py LITERATURE")
+    put("trad.Countword", str(words.get(len(trad), len(trad))).capitalize(), "qtm/groups.py LITERATURE")
 
     # ---- lemma filling (filled version of C only)
     fp = os.path.join(RES, MAIN, "comparison.json")

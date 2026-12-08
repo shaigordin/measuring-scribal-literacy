@@ -1,6 +1,7 @@
 key,value,source
 A.trad.count,10,qtm/groups.py LITERATURE
 A.trad.countword,ten,qtm/groups.py LITERATURE
+A.trad.Countword,Ten,qtm/groups.py LITERATURE
 A.orph.cth470_texts,"1{,}922",tlhdig04_literature_A_filled/corpus_stats.json orphans.cth470_texts
 A.orph.ebo_texts,"1{,}151",tlhdig04_literature_A_filled/corpus_stats.json orphans.ebo_texts
 A.orph.orphans_total,"3{,}036",tlhdig04_literature_A_filled/corpus_stats.json orphans.orphans_total
@@ -1374,6 +1375,7 @@ A.case.kbo5754.placed,placed,tlhdig04_literature_A_filled/case/case_KBo_57_54.js
 A.case.kbo5754.luwian,0.30,tlhdig04_literature_A_filled/case/case_KBo_57_54.json similarity
 trad.count,10,qtm/groups.py LITERATURE
 trad.countword,ten,qtm/groups.py LITERATURE
+trad.Countword,Ten,qtm/groups.py LITERATURE
 fill.tlhdig,"87{,}544",tlhdig04_literature_C_filled/comparison.json filled_words
 fill.ediana,"1{,}109",tlhdig04_literature_C_filled/comparison.json filled_words
 wn.cov.types,30\%,wordnet_check/wordnet_check.json coverage

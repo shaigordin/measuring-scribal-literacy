@@ -36,6 +36,7 @@ body = re.sub(r"\\gentab\{([^}]*)\}",
                                   if not l.startswith("%")), body)
 body = re.sub(r"\\CTH\{([^}]*)\}", r"CTH \1", body)
 body = body.replace("\\ut{}", "˽")
+body = body.replace("\\textsuperscript{dig}'", "\\textsuperscript{dig}’")
 
 
 def plain_tabular(text):
@@ -61,6 +62,26 @@ body = re.sub(r"\\todraft\{", r"\\emph{", body)
 body = re.sub(r"\\term\{", r"\\emph{", body)                 # \term is defined in the preamble, which pandoc does not see
 body = body.replace("\\paragraph{", "\\paragraph*{")             # run-in headings stay unnumbered
 body = re.sub(r"\\(begin|end)\{(figure|table)\*\}", r"\\\1{\2}", body)  # pandoc drops captions of figure*/table*
+# dictionaries are cited by their standard abbreviations (\defcitealias in the preamble)
+ALIAS = dict(re.findall(r"\\defcitealias\{([^}]*)\}\{([^}]*)\}", src))
+body = re.sub(r"\\citetalias\{([^}]*)\}", lambda m: ALIAS[m.group(1)], body)
+body = re.sub(r"\\citetext\{((?:[^{}]|\{[^{}]*\})*)\}", r"(\1)", body)
+# appendices are lettered as in the PDF: replace each \ref to an appendix by its letter and make the
+# headings unnumbered "Appendix X: ..."
+head, sep, app = body.partition("\\appendix")
+if sep:
+    letters = {}
+    def heading(m):
+        letter = chr(ord("A") + len(letters))
+        title, label = m.group(1), m.group(2)
+        if label:
+            letters[label] = letter
+        return f"\\section*{{Appendix {letter}: {title}}}" + (f"\\label{{{label}}}" if label else "")
+    app = re.sub(r"\\section\{([^}]*)\}\s*(?:\\label\{([^}]*)\})?", heading, app)
+    head, app = (re.sub(r"\\ref\{(" + "|".join(map(re.escape, letters)) + r")\}", lambda m: letters[m.group(1)], t)
+                 for t in (head, app))
+    # the reference list goes between the main text and the appendices, as in the PDF
+    body = head + "REFERENCESMARKER\n\n" + app
 body = body.replace("\\bibliography{../references}", "")
 # Figure 1 (map, photo, hand copy, transliteration) goes in as one image rendered by build.sh.
 fig1 = open(os.path.join(HERE, "..", "figures", "map_fragment_fig.tex"), encoding="utf-8").read()
@@ -100,10 +121,22 @@ body = tikz_to_png(body)
 tex = "\\documentclass{article}\n\\usepackage{booktabs}\n" + body
 tmp = os.path.join(HERE, "_docx_source.tex")
 open(tmp, "w", encoding="utf-8").write(tex)
-subprocess.run(["pandoc", tmp, "--metadata", "title=" + re.search(r"\\title\{(.*?)\}\n", src, re.S).group(1).replace("\\\\", ""), "-o", os.path.join(HERE, "main.docx"), "--citeproc",
+md = subprocess.run(["pandoc", tmp, "-f", "latex", "-t", "markdown"], check=True, cwd=HERE,
+                    capture_output=True, text=True).stdout
+# "(text; \citealp{k})" comes out of pandoc as "(text; [@k])", which Word shows with double parentheses:
+# make it one citation with the text as prefix, "[text; @k]" (cross-reference links become plain numbers)
+LINK = r"\[([^\]]*)\]\(#[^)]*\)\{[^}]*\}"
+md = re.sub(r"\(((?:[^()\[\]]|" + LINK + r")*?);\s*\[(@[^\]]+)\]\)",
+            lambda m: "[" + re.sub(LINK, r"\1", m.group(1)).replace(";", r"\;") + r"\; " + m.group(m.lastindex) + "]", md)
+md = md.replace("^dig^'", "^dig^’")  # pandoc would read it back as an opening quote
+# works cited only by abbreviation (\citetalias) must still be listed in the references
+md = "---\nnocite: |\n  " + ", ".join("@" + k for k in ALIAS) + "\n---\n\n" + md
+md = md.replace("REFERENCESMARKER", "# References {.unnumbered}\n\n::: {#refs}\n:::\n")
+open(tmp + ".md", "w", encoding="utf-8").write(md)
+subprocess.run(["pandoc", tmp + ".md", "-f", "markdown", "--metadata", "title=" + re.search(r"\\title\{(.*?)\}\n", src, re.S).group(1).replace("\\\\", ""), "-o", os.path.join(HERE, "main.docx"), "--citeproc",
                 "--bibliography", os.path.join(HERE, "..", "references.bib"), "--number-sections"],
                check=True, cwd=HERE)
-os.remove(tmp)
+os.remove(tmp); os.remove(tmp + ".md")
 print("wrote main.docx")
 
 # Word refuses a file with an empty table (a row without cells); fail here instead of in Word.
