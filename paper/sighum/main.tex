@@ -49,21 +49,20 @@
 \maketitle
 
 \begin{abstract}
-Ancient texts are sorted into categories: compositions, genres, textual traditions, scribal
-schools, periods. Each category is a hypothesis, and every broken text raises the question whether
-it fits one, which one, and on what evidence. I study this question on Hittite, whose clay tablets
-from Bronze Age Anatolia contain thousands of fragments that cannot easily be placed in a known
-composition. I present Quantitative Tradition Mapping (QTM), an open-set and explainable
-attribution method for very short, damaged texts. It counts only signs visible on the tablet,
-abstains when a margin calibrated on fragments of the same size cannot be reached, and splits
-every decision exactly over the words that decide it. QTM places \Q{E1.both.acc} of held-out
-manuscripts back in their known ritual or festival tradition, and places anew \Q{E5.assigned} of
-\Q{corpus.orphans_used} unassigned fragments at an expected precision of \Q{E2.precision}, with
-candidate parallels, duplicates and joins for each. Traditions are recognised by diagnostic words,
-much less by scribal habits. Clustered without labels, the corpus follows traditions first, then
-genres, compositions and scribes, and only rarely the date of the script. For NLP and ancient
-language processing, QTM offers attribution with abstention and exact explanations for texts of a
-few words, and a way to test any predefined category of a fragmentary corpus.
+Ancient texts are sorted into many different categories: compositions, genres, textual
+traditions, scribal schools, periods. Each category is a hypothesis, and every broken text raises
+the question whether it fits one and on what evidence. I study this question on Hittite, whose
+clay tablets from Late Bronze Age Anatolia contain thousands of fragments that cannot easily be
+placed in a known composition. I present Quantitative Tradition Mapping (QTM), an open-set and
+explainable attribution method for very short, damaged texts. It counts only signs visible on the
+tablet, abstains when a margin calibrated on fragments of the same size cannot be reached, and
+splits every decision exactly over the words that decide it. QTM places \Q{E1.both.acc} of
+held-out manuscripts back in their known ritual or festival tradition, and places anew
+\Q{E5.assigned} of \Q{corpus.orphans_used} unassigned fragments at an expected precision of
+\Q{E2.precision}, with candidate parallels, duplicates and joins for each. Traditions are
+recognised by diagnostic words, much less by scribal habits. Clustered without labels, the corpus
+follows traditions first, then genres, compositions and scribes, and only rarely the date of the
+script. QTM offers a way to test any predefined category on a fragmentary corpus.
 \end{abstract}
 
 %% ==========================================================================================
@@ -80,7 +79,7 @@ Some 30,000 tablets and fragments survive, most of them small pieces. For more t
 epigraphists and historians have fitted them together like puzzle pieces through joins, duplicates
 and parallel passages. TLH\textsuperscript{dig}, the digital edition of the Hethitologie-Portal
 Mainz, now makes the corpus machine-readable \citep{tlhdig04}. Its release 0.4 holds
-\Q{tlh.texts} manuscripts with about \Q{tlh.words} million words. Alongside Hittite, much of these
+\Q{tlh.texts} manuscripts with about \Q{tlh.words} million words. Alongside Hittite, many
 texts are multilingual, recording Luwian, Palaic, Hattian, Hurrian, Akkadian and Sumerian, and
 words of an Indo-Aryan language
 \citep{yakubovich2022peoples,vandenhout2020literacy}.\footnote{A ninth language, named after the
@@ -203,12 +202,12 @@ this grouping schematic, I treat the spheres as hypotheses and test them
 Hittite spelling habits vary with date, school and individual
 \citep{gordin2015scribal,weeden2011logograms,vandenhout2009dating,waal2015diplomatics}. This
 makes spelling a useful clue to where a text comes from. Relevant previous studies from stylometry
-that fit in this context, are those on frequency-based representations and held-out evaluation
+that fit in this context are those on frequency-based representations and held-out evaluation
 \citep{juola2008authorship}, and work on pattern recognition regarding uncertain attribution of
 text samples \citep{scheirer2013openset}. More specifically, earlier work on cuneiform has used
 machine learning for transliteration \citep{gordin2020reading} and translation
-\citep{gutherz2023translating,yavasan2025clay}, identify language and dialect
-\citep{jauhiainen2019cuneiform}, date tablets by their shape \citep{kapon2024shaping}, and sort
+\citep{gutherz2023translating,yavasan2025clay}, to identify language and dialect
+\citep{jauhiainen2019cuneiform}, to date tablets by their shape \citep{kapon2024shaping}, and to sort
 sign forms by script style \citep{yugay2024stylistic}. For Hittite, images have been used to
 assign stele fragments to their cities \citep{kayikci2026stele} and to tell apart two scribal
 hands on one tablet \citep{kohmoto2025cnn}. \citet{simonjetz2024reconstruction} link cuneiform
@@ -257,7 +256,7 @@ are in the supplementary material.
 
 \paragraph{Orphans.}
 A fragment of a known composition is placed by its parallels, whereas an orphan differs from
-other fragments in that it has not known composition. I study two groups of orphans.
+other fragments in that it has no known composition. I study two groups of orphans.
 \CTH{470} is the bin for rituals, the genre whose traditions the method models, and the EBo
 fragments are new in TLH\textsuperscript{dig} and have never been assigned. \CTH{500} is already
 assigned to Kizzuwatna, and its fragments are placed like the unclaimed rituals of
@@ -354,7 +353,7 @@ measures, numbers), and set colophon formulas aside. Words were not classed by h
 determinative, the language tag and the morphological analysis \citep[13]{hfrbasiscorpus}; nouns
 are then classed by the German dictionary gloss of their lemma \citep[6f.]{hfrannotation}, unlike
 projection through aligned translations \citep{yousef2022alignment,yousef2023projection}. The
-gloss mapping was first drafted with a large language model (Claude Opus X, Anthropic, Nov.\ 2026)
+gloss mapping was first drafted with a large language model (Claude Opus 5.5, Anthropic, Nov.\ 2026)
 and then checked against the Open German WordNet
 \citep{siegel2021odenet}, by \Q{sense.rules} context rules checked in the dictionaries
 \citetext{\citetalias{chd}; \citetalias{cad}; \citetalias{cda}; \citetalias{tischler2001hhw};
@@ -447,7 +446,7 @@ words or agents lowers accuracy the most.
 \paragraph{A placement's supporting evidence.}
 To see what a placement rests on, I split each decision into the share each word contributes. This
 answers an obvious worry: that common particles like \textit{nu} and other frequent words drive the
-result. They could weigh heavy in how similar a fragment is to every tradition, but little in the
+result. They could weigh heavily in how similar a fragment is to every tradition, but little in the
 choice between two traditions. Words found in at least a quarter of the reference manuscripts make
 up \Q{E11b.common.similarity} of the similarity but only \Q{E11b.common.ref} of the decision,
 because every tradition's profile contains them. The decision rests above all on agents and deities
@@ -548,7 +547,7 @@ manuscript of every tradition at once, say with a measured error when the eviden
 and show the supporting evidence a text attribution rests on. It turns orphans into hypotheses that
 can be verified. Placements are mostly based on what the Hittite scribes themselves recorded,
 especially practitioners, deities and ritual objects, so the method places orphans in the archive
-of Ḫattuša as the Empire curated it. Here we are taking a first step into computational aided
+of Ḫattuša as the Empire curated it. Here I am taking a first step towards computationally aided
 reconstruction of Hittite textual histories.
 
 \section*{Limitations}

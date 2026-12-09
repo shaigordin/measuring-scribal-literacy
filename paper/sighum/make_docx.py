@@ -121,7 +121,7 @@ body = tikz_to_png(body)
 tex = "\\documentclass{article}\n\\usepackage{booktabs}\n" + body
 tmp = os.path.join(HERE, "_docx_source.tex")
 open(tmp, "w", encoding="utf-8").write(tex)
-md = subprocess.run(["pandoc", tmp, "-f", "latex", "-t", "markdown"], check=True, cwd=HERE,
+md = subprocess.run(["pandoc", tmp, "-s", "-f", "latex", "-t", "markdown"], check=True, cwd=HERE,
                     capture_output=True, text=True).stdout
 # "(text; \citealp{k})" comes out of pandoc as "(text; [@k])", which Word shows with double parentheses:
 # make it one citation with the text as prefix, "[text; @k]" (cross-reference links become plain numbers)
