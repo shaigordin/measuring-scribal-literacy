@@ -21,7 +21,7 @@ manuscript that is not a reference manuscript (orphans and the residual bins, >=
 with its own undecided rule from above. E15_svm_second_opinion.csv lists, for each, QTM's assignment
 and the SVM's, with the five words that support each most. For the orphans, the report compares
 the two: how often they agree, how many of their ten most decisive features they share, and how
-much of the SVM's decision rests on negative weights (evidence against a tradition).
+much of each model's decision is evidence against the class it chooses (negative terms of the margin).
 
 Usage: python run_baselines.py TOKENS.csv --out results/<run> [--encoders xlm-roberta-base google/byt5-small]
 """
@@ -194,15 +194,23 @@ def second_opinion(docs, sub, y, margin, svm_gap, out):
     ps, _, gs = assign(D, wl, svm_gap)
     Xd = Xo.toarray()
     show = lambda idx: "; ".join(names[i].lstrip("§") + (" (signs)" if names[i].startswith("§") else "") for i in idx)
-    rows, overlap, against = [], [], []
+    rows, overlap = [], []
+    # evidence against the chosen class, on the orphans each model assigns: share of the fragment's
+    # features with a negative term in the margin, and the negative terms' sum relative to the positive
+    against = {"qtm": [], "svm": []}
+    mass = {"qtm": [], "svm": []}
     for i in range(len(rest)):
         rc, rs = np.argsort(-S[i]), np.argsort(-D[i])
         tc = Xd[i] * (C[rc[0]] - C[rc[1]])
         ts = Xd[i] * (W[rs[0]] - W[rs[1]])
         top_c, top_s = np.argsort(-tc)[:10], np.argsort(-ts)[:10]
+        nz = Xd[i] > 0
+        for k, t, p in (("qtm", tc, pc[i]), ("svm", ts, ps[i])):
+            if rest.orphan[i] and p is not None:
+                against[k].append(float((t[nz] < 0).mean()))
+                mass[k].append(float(-t[t < 0].sum() / t[t > 0].sum()))
         if rest.orphan[i] and pc[i] is not None and ps[i] is not None and pc[i] == ps[i]:
             overlap.append(len(set(top_c) & set(top_s)) / 10)
-            against.append(float((ts < 0).sum() / max((Xd[i] > 0).sum(), 1)))
         rows.append({"txtid": rest.txtid[i], "filed_under": rest.cth_number[i], "orphan": bool(rest.orphan[i]),
                      "n_words": int(rest.n_words[i]),
                      "qtm_assigned": pc[i], "qtm_gap": round(float(gc[i]), 4), "qtm_words": show(top_c[:5]),
@@ -218,7 +226,10 @@ def second_opinion(docs, sub, y, margin, svm_gap, out):
             "both": int(len(both)), "same": int((both.qtm_assigned == both.svm_assigned).sum()),
             "same_share": round(float((both.qtm_assigned == both.svm_assigned).mean()), 3),
             "top10_shared_mean": round(float(np.mean(overlap)), 3),
-            "svm_features_against_share": round(float(np.mean(against)), 3),
+            "svm_features_against_share": round(float(np.mean(against["svm"])), 3),
+            "qtm_features_against_share": round(float(np.mean(against["qtm"])), 3),
+            "svm_against_to_for_mass": round(float(np.mean(mass["svm"])), 3),
+            "qtm_against_to_for_mass": round(float(np.mean(mass["qtm"])), 3),
             "svm_negative_weight_share": round(float((W < 0).mean()), 3),
             "centroid_negative_weight_share": round(float((C < 0).mean()), 3)}
 

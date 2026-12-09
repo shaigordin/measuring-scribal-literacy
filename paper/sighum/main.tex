@@ -616,8 +616,11 @@ undecided when its top class leads the runner-up by less than a threshold set, a
 The linear SVM is the most accurate, and it keeps more short windows at the same precision. It is
 also linear, so its decision splits exactly over the words. But its weights are learned to separate
 the traditions, not to describe them: \Q{B.so.svm_negative_weight_share} of them are negative,
-that is, evidence against a tradition, and on an orphan \Q{B.so.svm_features_against_share} of the
-features push, on average, against the tradition the SVM chooses. QTM's terms are all differences
+that is, evidence against a tradition. In both models some of a fragment's features favour the
+runner-up. On the orphans each model assigns, these are on average \Q{B.so.svm_features_against_share}
+of the features for the SVM and \Q{B.so.qtm_features_against_share} for QTM, and the evidence against
+amounts to \Q{B.so.svm_against_to_for_mass} of the evidence for in the SVM, against
+\Q{B.so.qtm_against_to_for_mass} in QTM. QTM's terms are differences
 between what two traditions write on average, the comparison a philologist makes when weighing a
 fragment against known manuscripts. Where both assign an orphan (\Q{B.so.both}), they agree in
 \Q{B.so.same_share} of cases, and \Q{B.so.top10shared} of their ten most decisive features are, on

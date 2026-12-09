@@ -44,7 +44,7 @@
    },
    "kept_at_80": 0.587,
    "gap_at_80": 1.303141272325135,
-   "seconds": 51.1
+   "seconds": 53.0
   },
   {
    "model": "linear SVM",
@@ -57,8 +57,8 @@
     "17": 0.745
    },
    "kept_at_80": 0.639,
-   "gap_at_80": 0.3496875686486848,
-   "seconds": 2.6
+   "gap_at_80": 0.34968728765767987,
+   "seconds": 2.9
   },
   {
    "model": "frozen xlm-roberta-base + logistic regression",
@@ -72,7 +72,7 @@
    },
    "kept_at_80": 0.099,
    "gap_at_80": 3.274599552154541,
-   "seconds": 47.7
+   "seconds": 46.8
   },
   {
    "model": "frozen google/byt5-small + logistic regression",
@@ -86,7 +86,7 @@
    },
    "kept_at_80": 0.0,
    "gap_at_80": null,
-   "seconds": 166.1
+   "seconds": 141.1
   }
  ],
  "svm_second_opinion": {
@@ -100,7 +100,10 @@
   "same": 291,
   "same_share": 0.918,
   "top10_shared_mean": 0.535,
-  "svm_features_against_share": 0.415,
+  "svm_features_against_share": 0.444,
+  "qtm_features_against_share": 0.353,
+  "svm_against_to_for_mass": 0.717,
+  "qtm_against_to_for_mass": 0.398,
   "svm_negative_weight_share": 0.549,
   "centroid_negative_weight_share": 0.0
  }

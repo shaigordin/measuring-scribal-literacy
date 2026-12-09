@@ -204,7 +204,8 @@ def main():
         so = b["svm_second_opinion"]
         for f in ("orphans", "qtm_assigned", "svm_assigned", "svm_only", "qtm_only", "both", "same"):
             put(f"B.so.{f}", num(so[f]), f"{src} svm_second_opinion.{f}")
-        for f in ("same_share", "svm_features_against_share", "svm_negative_weight_share"):
+        for f in ("same_share", "svm_features_against_share", "svm_negative_weight_share",
+                  "qtm_features_against_share", "svm_against_to_for_mass", "qtm_against_to_for_mass"):
             put(f"B.so.{f}", pct(so[f]), f"{src} svm_second_opinion.{f}")
         put("B.so.top10shared", f"{round(10 * so['top10_shared_mean'])}", f"{src} svm_second_opinion.top10_shared_mean x 10")
         for k, v in (("svm", "linear SVM"), ("logreg", "logistic regression")):
