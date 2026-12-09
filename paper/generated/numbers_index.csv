@@ -1460,6 +1460,41 @@ B.so.qtm_against_to_for_mass,40\%,tlhdig04_literature_C_filled/E15_baselines.jso
 B.so.top10shared,5,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.top10_shared_mean x 10
 B.svm.gain,4,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
 B.logreg.gain,3,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
+T.boot,"1{,}000",tlhdig04_literature_C_filled/E16_tree.json protocol.boot
+T.taub,0.011,tlhdig04_literature_C_filled/E16_tree.json validation.tau_branch
+T.val.tradition,53\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.tradition
+T.val.group,43\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.group
+T.val.none,4\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.none
+T.val.prec.tradition,82\%,tlhdig04_literature_C_filled/E16_tree.json validation.precision.tradition
+T.val.prec.group,81\%,tlhdig04_literature_C_filled/E16_tree.json validation.precision.group
+T.val.prec.pair,84\%,tlhdig04_literature_C_filled/E16_tree.json validation.group_by_size.2
+T.val.k3.group,52\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.3.group
+T.val.k3.tradition,39\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.3.tradition
+T.val.k10.group,44\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.10.group
+T.val.k10.tradition,53\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.10.tradition
+T.val.k40.group,30\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.40.group
+T.val.k40.tradition,69\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.40.tradition
+T.orph.scored,"2{,}023",tlhdig04_literature_C_filled/E16_tree.json orphans.scored
+T.orph.tradition,515,tlhdig04_literature_C_filled/E16_tree.json orphans.tradition
+T.orph.group,"1{,}437",tlhdig04_literature_C_filled/E16_tree.json orphans.group
+T.orph.none,71,tlhdig04_literature_C_filled/E16_tree.json orphans.none
+T.orph.group_upto5,683,tlhdig04_literature_C_filled/E16_tree.json orphans.group_upto5
+T.orph.any,"1{,}952",tlhdig04_literature_C_filled/E16_tree.json orphans.tradition+group
+T.comp.n,80,tlhdig04_literature_C_filled/E16_tree.json compositions.n
+T.comp.onebranch,1,tlhdig04_literature_C_filled/E16_tree.json compositions.monophyly
+T.comp.testable,10,tlhdig04_literature_C_filled/E16_tree.json compositions.monophyly
+T.sup.hurrian,99\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian support
+T.orph.at.hurrian,70,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian orphans_here
+T.sup.hurrian3,83\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian3 support
+T.orph.at.hurrian3,45,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian3 orphans_here
+T.sup.kizzwest,84\%,tlhdig04_literature_C_filled/E16_tree.json tree branch kizzwest support
+T.orph.at.kizzwest,186,tlhdig04_literature_C_filled/E16_tree.json tree branch kizzwest orphans_here
+T.sup.hattluw,55\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hattluw support
+T.orph.at.hattluw,182,tlhdig04_literature_C_filled/E16_tree.json tree branch hattluw orphans_here
+T.sup.rituals,36\%,tlhdig04_literature_C_filled/E16_tree.json tree branch rituals support
+T.orph.at.rituals,200,tlhdig04_literature_C_filled/E16_tree.json tree branch rituals orphans_here
+T.sup.core,93\%,tlhdig04_literature_C_filled/E16_tree.json tree branch core support
+T.orph.at.core,492,tlhdig04_literature_C_filled/E16_tree.json tree branch core orphans_here
 fig1.words,20,"tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv n_words"
 fig1.assigned,"Luwian rituals (Puriyanni, Kuwattalla)","tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv assigned"
 fig1.runnerup,Kizzuwatna rituals,"tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv runner_up"

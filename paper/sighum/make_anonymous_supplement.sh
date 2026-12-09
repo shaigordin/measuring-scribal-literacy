@@ -18,7 +18,7 @@ CODE="reproduce_paper.sh requirements.txt qtm/__init__.py qtm/assign.py qtm/corp
   run_spellings_only.py stats_corpus.py run_case.py run_known_joins.py run_join_model.py run_join_candidates.py
   run_unicode.py ediana_cluwian.py fill_lemmas.py compare_filled.py check_hfr_conventions.py run_senses.py
   check_gloss_wordnet.py review_wordclass.py make_release.py summarise_bins.py run_dating.py
-  qtm/genres.py qtm/scribes.py run_groupings.py run_scribes.py run_baselines.py"
+  qtm/genres.py qtm/scribes.py run_groupings.py run_scribes.py run_baselines.py run_tree.py"
 LABELS="cth701_labels.csv cth701_labels.source.txt konkordanz_meta.csv konkordanz_meta.source.txt
   konkordanz_joins_duplicates.csv known_joins_pages.json gloss_lexicon.tsv sense_rules.csv title_pairs.csv
   word_fixes.csv wordclass_corrections.csv wordclass_audit.csv
@@ -34,13 +34,14 @@ RESULTS="$R/tlhdig04/report.json $U/E10_report.json $U/E10c_signatures_in_contes
   $R/wordclass_audit_scores.json $R/wordclass_confidence.json $R/wordclass_examples.csv $R/wordclass_rule_changes.csv
   $R/wordclass_rule_changes_akk_logograms.csv $R/wordclass_rule_changes_hfr.csv $R/wordclass_rule_changes_audit.csv
   $M/bin_placements.json $M/E13_report.json $M/E13_agreement.csv $M/E14_report.json $M/E14_signed_manuscripts.csv
-  $M/E15_baselines.json $M/E15_baselines.csv $M/E15_svm_second_opinion.csv"
+  $M/E15_baselines.json $M/E15_baselines.csv $M/E15_svm_second_opinion.csv
+  $M/E16_tree.json $M/E16_composition_tree.json $M/E16_orphan_nodes.csv"
 for f in $RUN; do RESULTS="$RESULTS $M/$f $A/$f"; done
 P=paper
 PAPER="make_numbers.py make_case_figures.py make_case_marks.py traditions.csv figures/make_archive_map.py
-  figures/make_fragment_translit.py figures/data/marks_KBo_44_52.csv generated/numbers.tex generated/numbers_index.csv
+  figures/make_fragment_translit.py figures/make_composition_tree.py figures/data/marks_KBo_44_52.csv generated/numbers.tex generated/numbers_index.csv
   generated/case_data_c.tex generated/fragment_size.dat generated/archive_counts.csv generated/archive_map_G.tex
-  generated/kbo24_8_translit.tex generated/kbo24_8_translit_a.tex generated/kbo24_8_translit_b.tex"
+  generated/kbo24_8_translit.tex generated/kbo24_8_translit_a.tex generated/kbo24_8_translit_b.tex generated/tree_fig.tex"
 PAPER="$PAPER $(cd $P && ls generated/tab_*.tex)"
 
 copy() { mkdir -p "$(dirname "$2")"; cp "$1" "$2"; }

@@ -107,7 +107,7 @@ def tikz_to_png(text):
     for n, pic in enumerate(pics, 1):
         name = f"_docx_tikz{n}"
         open(os.path.join(HERE, name + ".tex"), "w", encoding="utf-8").write(
-            "\\documentclass[border=4pt]{standalone}\n\\usepackage{pgfplots}\\pgfplotsset{compat=1.17}\n"
+            "\\documentclass[border=4pt]{standalone}\n\\usepackage{fontspec}\\setmainfont{TeX Gyre Termes}\n\\usepackage{pgfplots}\\pgfplotsset{compat=1.17}\n"
             "\\newlength{\\docxcol}\\setlength{\\docxcol}{7.7cm}\n\\begin{document}\n"
             + pic.replace("\\columnwidth", "\\docxcol") + "\n\\end{document}\n")
         subprocess.run(["lualatex", "-interaction=nonstopmode", "-halt-on-error", name + ".tex"],
@@ -121,6 +121,9 @@ def tikz_to_png(text):
     return text
 
 
+# generated TikZ figures (the tree of the traditions) are inlined so that they are rendered too
+body = re.sub(r"\\input\{\.\./generated/(tree_fig)\.tex\}",
+              lambda m: open(os.path.join(GEN, m.group(1) + ".tex"), encoding="utf-8").read(), body)
 body = tikz_to_png(body)
 tex = "\\documentclass{article}\n\\usepackage{booktabs}\n" + body
 tmp = os.path.join(HERE, "_docx_source.tex")

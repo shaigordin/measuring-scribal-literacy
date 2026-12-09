@@ -214,6 +214,55 @@ def main():
             r = next(m for m in b["models"] if m["model"] == v)
             put(f"B.{k}.gain", f"{round(100 * (r['acc'] - b['models'][0]['acc']))}", f"{src} models acc difference to centroid")
 
+    # ---- E16 tradition tree (orphans/run_tree.py): numbers and the tree figure
+    fp = os.path.join(RES, MAIN, "E16_tree.json")
+    if os.path.exists(fp):
+        t = load(MAIN, "E16_tree.json")
+        src = f"{MAIN}/E16_tree.json"
+        v = t["validation"]
+        put("T.boot", num(t["protocol"]["boot"]), src + " protocol.boot")
+        put("T.taub", f"{v['tau_branch']:.3f}", src + " validation.tau_branch")
+        for k in ("tradition", "group", "none"):
+            put(f"T.val.{k}", pct(v["share"].get(k, 0)), src + f" validation.share.{k}")
+        for k in ("tradition", "group"):
+            put(f"T.val.prec.{k}", pct(v["precision"][k]), src + f" validation.precision.{k}")
+        put("T.val.prec.pair", pct(v["group_by_size"]["2"]["precision"]), src + " validation.group_by_size.2")
+        for k in ("3", "10", "40"):
+            put(f"T.val.k{k}.group", pct(v["by_k"][k]["group"]), src + f" validation.by_k.{k}.group")
+            put(f"T.val.k{k}.tradition", pct(v["by_k"][k]["tradition"]), src + f" validation.by_k.{k}.tradition")
+        o = t["orphans"]
+        for k in ("scored", "tradition", "group", "none", "group_upto5"):
+            put(f"T.orph.{k}", num(o[k]), src + f" orphans.{k}")
+        put("T.orph.any", num(o["tradition"] + o["group"]), src + " orphans.tradition+group")
+        mono = t["compositions"]["monophyly"]
+        put("T.comp.n", num(t["compositions"]["n"]), src + " compositions.n")
+        put("T.comp.onebranch", num(sum(1 for m in mono.values() if m["one_branch"])), src + " compositions.monophyly")
+        put("T.comp.testable", num(sum(1 for m in mono.values() if m["one_branch"] is not None)), src + " compositions.monophyly")
+        # branches, by their members
+        found = {}
+
+        def walk(n):
+            if "leaf" in n:
+                return
+            found[frozenset(n["members"])] = n
+            for c in n["children"]:
+                walk(c)
+        walk(t["tree"])
+        H = ["Kizzuwatna–Lower Land (Hurrian)", "Mixed (Hurrian, Syrian, Luwian)", "Syro-Mesopotamia (Hurrian)"]
+        named = {"hurrian": H[:2], "hurrian3": H, "kizzwest": ["Kizzuwatna rituals", "Arzawa / western rituals"],
+                 "hattluw": ["Hattian cult layer", "Luwian festivals (Ištanuwa, Lallupiya)"],
+                 "rituals": H + ["Kizzuwatna rituals", "Arzawa / western rituals"],
+                 "core": H + ["Kizzuwatna rituals", "Arzawa / western rituals", "Hattian cult layer",
+                              "Luwian festivals (Ištanuwa, Lallupiya)"]}
+        for k, mem in named.items():
+            n = found.get(frozenset(mem))
+            if n is None:
+                print(f"E16: branch {k} not in the tree")
+                continue
+            put(f"T.sup.{k}", pct(n["support"]), src + f" tree branch {k} support")
+            put(f"T.orph.at.{k}", num(n["orphans_here"]), src + f" tree branch {k} orphans_here")
+        tree_figure(t["tree"])
+
     # ---- the orphan of Figure 1 (KBo 24.8), for the opening of the cs-hum version
     fp = os.path.join(RES, MAIN, "E11a_orphan_decomposition.csv")
     if os.path.exists(fp):
@@ -967,6 +1016,52 @@ def write(ntrad):
         w.writerows(INDEX)
     print(f"{len(INDEX)} numbers, {ntrad} traditions -> {OUT}")
 
+
+
+def tree_figure(tree, width=3.0, step=0.34):
+    """TikZ tree of the traditions (E16), drawn as a cladogram: root on the left, each branching placed
+    by the number of traditions below it; branch support (bootstrap %) above each branching; circles
+    sized by the orphans assigned there (to a tradition at the leaves, to a group at a branching), with
+    their number below. Written to generated/tree_fig.tex."""
+    N = len(tree["members"])
+    X = lambda k: width * (N - k) / (N - 1)            # k traditions below the branching
+    out, leaves = [], []
+    R = lambda n: 0.016 * n ** 0.5
+
+    def place(n):
+        if "leaf" in n:
+            y = -step * len(leaves)
+            leaves.append(n)
+            return width, y
+        pts = [place(c) for c in n["children"]]
+        x = X(len(n["members"]))
+        ys = [p[1] for p in pts]
+        out.append(f"\\draw[treeline] ({x:.3f},{ys[0]:.3f}) -- ({x:.3f},{ys[1]:.3f});")
+        for (cx, cy) in pts:
+            out.append(f"\\draw[treeline] ({x:.3f},{cy:.3f}) -- ({cx:.3f},{cy:.3f});")
+        ym = sum(ys) / 2
+        if n["orphans_here"]:
+            out.append(f"\\fill[orphfill] ({x:.3f},{ym:.3f}) circle ({R(n['orphans_here']):.3f});")
+            out.append(f"\\node[orphnum] at ({x - 0.5 * R(n['orphans_here']):.3f},{ym - 0.03:.3f}) {{{n['orphans_here']}}};")
+        if len(n["members"]) < N:
+            out.append(f"\\node[support] at ({x - 0.03:.3f},{ym + 0.03:.3f}) {{{round(100 * n['support'])}}};")
+        return x, ym
+    place(tree)
+    for i, n in enumerate(leaves):
+        y = -step * i
+        if n["orphans"]:
+            out.append(f"\\fill[orphfill] ({width:.3f},{y:.3f}) circle ({R(n['orphans']):.3f});")
+        name = tex_escape(SHORT.get(n["leaf"], n["leaf"]))
+        out.append(f"\\node[leafname] at ({width + 0.28:.3f},{y:.3f}) {{{name} \\textcolor{{orphcol}}{{{n['orphans']}}}}};")
+    head = ("% generated by make_numbers.py from E16_tree.json; do not edit\n"
+            "\\begin{tikzpicture}[treeline/.style={line width=0.6pt, color=black!75},\n"
+            "  support/.style={font=\\tiny, color=black!70, anchor=south east, inner sep=1pt},\n"
+            "  orphfill/.style={fill=orphcol, fill opacity=0.4},\n"
+            "  orphnum/.style={font=\\tiny\\bfseries, color=orphcol, anchor=north east, inner sep=1pt},\n"
+            "  leafname/.style={font=\\scriptsize, anchor=west, inner sep=1pt}]\n"
+            "\\definecolor{orphcol}{RGB}{176,74,46}\n")
+    with open(os.path.join(OUT, "tree_fig.tex"), "w", encoding="utf-8") as f:
+        f.write(head + label("\n".join(out)) + "\n\\end{tikzpicture}\n")
 
 
 def wc_translit(t):

@@ -1,0 +1,785 @@
+{
+ "protocol": {
+  "seed": 0,
+  "boot": 1000,
+  "linkage": "average, cosine distance",
+  "window_k": [
+   3,
+   5,
+   8,
+   10,
+   17,
+   25,
+   40
+  ],
+  "windows_per_k": 2,
+  "folds": 10,
+  "precision_target": 0.8,
+  "min_comp_manuscripts": 3
+ },
+ "tree": {
+  "members": [
+   "Arzawa / western rituals",
+   "Hattian cult layer",
+   "Kizzuwatna rituals",
+   "Kizzuwatna–Lower Land (Hurrian)",
+   "Luwian festivals (Ištanuwa, Lallupiya)",
+   "Luwian rituals (Puriyanni, Kuwattalla)",
+   "Mixed (Hurrian, Syrian, Luwian)",
+   "Palaic festivals",
+   "Syro-Mesopotamia (Hurrian)",
+   "Ḫuwaššanna festivals"
+  ],
+  "height": 0.696,
+  "support": 1.0,
+  "orphans_here": 0,
+  "children": [
+   {
+    "leaf": "Palaic festivals",
+    "n_ref": 30,
+    "orphans": 0
+   },
+   {
+    "members": [
+     "Arzawa / western rituals",
+     "Hattian cult layer",
+     "Kizzuwatna rituals",
+     "Kizzuwatna–Lower Land (Hurrian)",
+     "Luwian festivals (Ištanuwa, Lallupiya)",
+     "Luwian rituals (Puriyanni, Kuwattalla)",
+     "Mixed (Hurrian, Syrian, Luwian)",
+     "Syro-Mesopotamia (Hurrian)",
+     "Ḫuwaššanna festivals"
+    ],
+    "height": 0.6887,
+    "support": 0.443,
+    "orphans_here": 153,
+    "children": [
+     {
+      "leaf": "Luwian rituals (Puriyanni, Kuwattalla)",
+      "n_ref": 58,
+      "orphans": 42
+     },
+     {
+      "members": [
+       "Arzawa / western rituals",
+       "Hattian cult layer",
+       "Kizzuwatna rituals",
+       "Kizzuwatna–Lower Land (Hurrian)",
+       "Luwian festivals (Ištanuwa, Lallupiya)",
+       "Mixed (Hurrian, Syrian, Luwian)",
+       "Syro-Mesopotamia (Hurrian)",
+       "Ḫuwaššanna festivals"
+      ],
+      "height": 0.6664,
+      "support": 0.596,
+      "orphans_here": 109,
+      "children": [
+       {
+        "leaf": "Ḫuwaššanna festivals",
+        "n_ref": 182,
+        "orphans": 12
+       },
+       {
+        "members": [
+         "Arzawa / western rituals",
+         "Hattian cult layer",
+         "Kizzuwatna rituals",
+         "Kizzuwatna–Lower Land (Hurrian)",
+         "Luwian festivals (Ištanuwa, Lallupiya)",
+         "Mixed (Hurrian, Syrian, Luwian)",
+         "Syro-Mesopotamia (Hurrian)"
+        ],
+        "height": 0.587,
+        "support": 0.93,
+        "orphans_here": 492,
+        "children": [
+         {
+          "members": [
+           "Hattian cult layer",
+           "Luwian festivals (Ištanuwa, Lallupiya)"
+          ],
+          "height": 0.5471,
+          "support": 0.551,
+          "orphans_here": 182,
+          "children": [
+           {
+            "leaf": "Hattian cult layer",
+            "n_ref": 437,
+            "orphans": 81
+           },
+           {
+            "leaf": "Luwian festivals (Ištanuwa, Lallupiya)",
+            "n_ref": 48,
+            "orphans": 3
+           }
+          ]
+         },
+         {
+          "members": [
+           "Arzawa / western rituals",
+           "Kizzuwatna rituals",
+           "Kizzuwatna–Lower Land (Hurrian)",
+           "Mixed (Hurrian, Syrian, Luwian)",
+           "Syro-Mesopotamia (Hurrian)"
+          ],
+          "height": 0.5512,
+          "support": 0.358,
+          "orphans_here": 200,
+          "children": [
+           {
+            "members": [
+             "Arzawa / western rituals",
+             "Kizzuwatna rituals"
+            ],
+            "height": 0.4105,
+            "support": 0.837,
+            "orphans_here": 186,
+            "children": [
+             {
+              "leaf": "Arzawa / western rituals",
+              "n_ref": 32,
+              "orphans": 14
+             },
+             {
+              "leaf": "Kizzuwatna rituals",
+              "n_ref": 211,
+              "orphans": 238
+             }
+            ]
+           },
+           {
+            "members": [
+             "Kizzuwatna–Lower Land (Hurrian)",
+             "Mixed (Hurrian, Syrian, Luwian)",
+             "Syro-Mesopotamia (Hurrian)"
+            ],
+            "height": 0.4669,
+            "support": 0.831,
+            "orphans_here": 45,
+            "children": [
+             {
+              "leaf": "Syro-Mesopotamia (Hurrian)",
+              "n_ref": 149,
+              "orphans": 54
+             },
+             {
+              "members": [
+               "Kizzuwatna–Lower Land (Hurrian)",
+               "Mixed (Hurrian, Syrian, Luwian)"
+              ],
+              "height": 0.3338,
+              "support": 0.99,
+              "orphans_here": 70,
+              "children": [
+               {
+                "leaf": "Kizzuwatna–Lower Land (Hurrian)",
+                "n_ref": 303,
+                "orphans": 50
+               },
+               {
+                "leaf": "Mixed (Hurrian, Syrian, Luwian)",
+                "n_ref": 193,
+                "orphans": 21
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "similarity": {
+  "Arzawa / western rituals | Hattian cult layer": 0.403,
+  "Arzawa / western rituals | Kizzuwatna rituals": 0.59,
+  "Arzawa / western rituals | Kizzuwatna–Lower Land (Hurrian)": 0.396,
+  "Arzawa / western rituals | Luwian festivals (Ištanuwa, Lallupiya)": 0.402,
+  "Arzawa / western rituals | Luwian rituals (Puriyanni, Kuwattalla)": 0.361,
+  "Arzawa / western rituals | Mixed (Hurrian, Syrian, Luwian)": 0.31,
+  "Arzawa / western rituals | Palaic festivals": 0.282,
+  "Arzawa / western rituals | Syro-Mesopotamia (Hurrian)": 0.381,
+  "Arzawa / western rituals | Ḫuwaššanna festivals": 0.28,
+  "Hattian cult layer | Kizzuwatna rituals": 0.495,
+  "Hattian cult layer | Kizzuwatna–Lower Land (Hurrian)": 0.484,
+  "Hattian cult layer | Luwian festivals (Ištanuwa, Lallupiya)": 0.453,
+  "Hattian cult layer | Luwian rituals (Puriyanni, Kuwattalla)": 0.306,
+  "Hattian cult layer | Mixed (Hurrian, Syrian, Luwian)": 0.368,
+  "Hattian cult layer | Palaic festivals": 0.403,
+  "Hattian cult layer | Syro-Mesopotamia (Hurrian)": 0.38,
+  "Hattian cult layer | Ḫuwaššanna festivals": 0.393,
+  "Kizzuwatna rituals | Kizzuwatna–Lower Land (Hurrian)": 0.595,
+  "Kizzuwatna rituals | Luwian festivals (Ištanuwa, Lallupiya)": 0.495,
+  "Kizzuwatna rituals | Luwian rituals (Puriyanni, Kuwattalla)": 0.469,
+  "Kizzuwatna rituals | Mixed (Hurrian, Syrian, Luwian)": 0.449,
+  "Kizzuwatna rituals | Palaic festivals": 0.356,
+  "Kizzuwatna rituals | Syro-Mesopotamia (Hurrian)": 0.562,
+  "Kizzuwatna rituals | Ḫuwaššanna festivals": 0.356,
+  "Kizzuwatna–Lower Land (Hurrian) | Luwian festivals (Ištanuwa, Lallupiya)": 0.422,
+  "Kizzuwatna–Lower Land (Hurrian) | Luwian rituals (Puriyanni, Kuwattalla)": 0.266,
+  "Kizzuwatna–Lower Land (Hurrian) | Mixed (Hurrian, Syrian, Luwian)": 0.666,
+  "Kizzuwatna–Lower Land (Hurrian) | Palaic festivals": 0.338,
+  "Kizzuwatna–Lower Land (Hurrian) | Syro-Mesopotamia (Hurrian)": 0.555,
+  "Kizzuwatna–Lower Land (Hurrian) | Ḫuwaššanna festivals": 0.365,
+  "Luwian festivals (Ištanuwa, Lallupiya) | Luwian rituals (Puriyanni, Kuwattalla)": 0.296,
+  "Luwian festivals (Ištanuwa, Lallupiya) | Mixed (Hurrian, Syrian, Luwian)": 0.331,
+  "Luwian festivals (Ištanuwa, Lallupiya) | Palaic festivals": 0.296,
+  "Luwian festivals (Ištanuwa, Lallupiya) | Syro-Mesopotamia (Hurrian)": 0.351,
+  "Luwian festivals (Ištanuwa, Lallupiya) | Ḫuwaššanna festivals": 0.32,
+  "Luwian rituals (Puriyanni, Kuwattalla) | Mixed (Hurrian, Syrian, Luwian)": 0.228,
+  "Luwian rituals (Puriyanni, Kuwattalla) | Palaic festivals": 0.277,
+  "Luwian rituals (Puriyanni, Kuwattalla) | Syro-Mesopotamia (Hurrian)": 0.313,
+  "Luwian rituals (Puriyanni, Kuwattalla) | Ḫuwaššanna festivals": 0.253,
+  "Mixed (Hurrian, Syrian, Luwian) | Palaic festivals": 0.292,
+  "Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian)": 0.511,
+  "Mixed (Hurrian, Syrian, Luwian) | Ḫuwaššanna festivals": 0.307,
+  "Palaic festivals | Syro-Mesopotamia (Hurrian)": 0.261,
+  "Palaic festivals | Ḫuwaššanna festivals": 0.23,
+  "Syro-Mesopotamia (Hurrian) | Ḫuwaššanna festivals": 0.315
+ },
+ "compositions": {
+  "n": 80,
+  "monophyly": {
+   "Arzawa / western rituals": {
+    "compositions": 4,
+    "one_branch": false,
+    "smallest_branch_size": 50,
+    "others_in_branch": [
+     "404",
+     "471",
+     "474",
+     "475",
+     "479",
+     "480",
+     "481",
+     "483",
+     "484",
+     "485",
+     "490",
+     "491",
+     "494",
+     "495",
+     "591",
+     "627",
+     "628",
+     "665",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "699",
+     "700",
+     "701",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "714",
+     "715",
+     "719",
+     "720",
+     "738",
+     "739",
+     "744",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "771",
+     "772"
+    ]
+   },
+   "Hattian cult layer": {
+    "compositions": 23,
+    "one_branch": false,
+    "smallest_branch_size": 80,
+    "others_in_branch": [
+     "394",
+     "402",
+     "404",
+     "425",
+     "433",
+     "471",
+     "472",
+     "473",
+     "474",
+     "475",
+     "477",
+     "479",
+     "480",
+     "481",
+     "483",
+     "484",
+     "485",
+     "486",
+     "487",
+     "488",
+     "490",
+     "491",
+     "494",
+     "495",
+     "628",
+     "665",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "699",
+     "700",
+     "701",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "714",
+     "715",
+     "719",
+     "720",
+     "722",
+     "750",
+     "751",
+     "753",
+     "754",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "771",
+     "772",
+     "773"
+    ]
+   },
+   "Kizzuwatna rituals": {
+    "compositions": 20,
+    "one_branch": false,
+    "smallest_branch_size": 58,
+    "others_in_branch": [
+     "394",
+     "402",
+     "425",
+     "433",
+     "591",
+     "627",
+     "628",
+     "665",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "699",
+     "700",
+     "701",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "714",
+     "715",
+     "719",
+     "720",
+     "722",
+     "738",
+     "739",
+     "744",
+     "750",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "771",
+     "772"
+    ]
+   },
+   "Kizzuwatna–Lower Land (Hurrian)": {
+    "compositions": 7,
+    "one_branch": false,
+    "smallest_branch_size": 56,
+    "others_in_branch": [
+     "394",
+     "402",
+     "404",
+     "425",
+     "433",
+     "471",
+     "472",
+     "473",
+     "474",
+     "475",
+     "477",
+     "479",
+     "480",
+     "481",
+     "483",
+     "484",
+     "485",
+     "488",
+     "490",
+     "491",
+     "494",
+     "495",
+     "591",
+     "627",
+     "665",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "701",
+     "704",
+     "705",
+     "706",
+     "714",
+     "715",
+     "720",
+     "738",
+     "739",
+     "744",
+     "750",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "771",
+     "772"
+    ]
+   },
+   "Luwian festivals (Ištanuwa, Lallupiya)": {
+    "compositions": 4,
+    "one_branch": false,
+    "smallest_branch_size": 78,
+    "others_in_branch": [
+     "394",
+     "402",
+     "404",
+     "425",
+     "433",
+     "471",
+     "472",
+     "473",
+     "474",
+     "475",
+     "477",
+     "479",
+     "480",
+     "481",
+     "483",
+     "484",
+     "485",
+     "486",
+     "487",
+     "488",
+     "490",
+     "491",
+     "494",
+     "495",
+     "591",
+     "627",
+     "628",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "699",
+     "700",
+     "701",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "714",
+     "715",
+     "719",
+     "720",
+     "722",
+     "725",
+     "726",
+     "727",
+     "728",
+     "731",
+     "732",
+     "733",
+     "734",
+     "735",
+     "736",
+     "738",
+     "739",
+     "741",
+     "742",
+     "743",
+     "744",
+     "745",
+     "746",
+     "750",
+     "751",
+     "753",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "820",
+     "821"
+    ]
+   },
+   "Luwian rituals (Puriyanni, Kuwattalla)": {
+    "compositions": 6,
+    "one_branch": false,
+    "smallest_branch_size": 8,
+    "others_in_branch": [
+     "404",
+     "490"
+    ]
+   },
+   "Mixed (Hurrian, Syrian, Luwian)": {
+    "compositions": 4,
+    "one_branch": false,
+    "smallest_branch_size": 6,
+    "others_in_branch": [
+     "628",
+     "712"
+    ]
+   },
+   "Palaic festivals": {
+    "compositions": 4,
+    "one_branch": false,
+    "smallest_branch_size": 79,
+    "others_in_branch": [
+     "394",
+     "402",
+     "404",
+     "425",
+     "433",
+     "471",
+     "472",
+     "473",
+     "474",
+     "475",
+     "477",
+     "479",
+     "480",
+     "481",
+     "483",
+     "484",
+     "485",
+     "486",
+     "487",
+     "488",
+     "490",
+     "491",
+     "494",
+     "495",
+     "591",
+     "627",
+     "628",
+     "665",
+     "691",
+     "692",
+     "693",
+     "694",
+     "698",
+     "699",
+     "700",
+     "701",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "714",
+     "715",
+     "719",
+     "720",
+     "722",
+     "725",
+     "726",
+     "727",
+     "728",
+     "731",
+     "732",
+     "733",
+     "734",
+     "735",
+     "736",
+     "738",
+     "739",
+     "741",
+     "742",
+     "743",
+     "744",
+     "745",
+     "746",
+     "758",
+     "759",
+     "760",
+     "761",
+     "762",
+     "763",
+     "771",
+     "772",
+     "773",
+     "820",
+     "821"
+    ]
+   },
+   "Syro-Mesopotamia (Hurrian)": {
+    "compositions": 4,
+    "one_branch": false,
+    "smallest_branch_size": 16,
+    "others_in_branch": [
+     "471",
+     "491",
+     "494",
+     "628",
+     "699",
+     "700",
+     "704",
+     "705",
+     "706",
+     "712",
+     "713",
+     "720"
+    ]
+   },
+   "Ḫuwaššanna festivals": {
+    "compositions": 4,
+    "one_branch": true,
+    "smallest_branch_size": 4,
+    "others_in_branch": []
+   }
+  },
+  "support_mean": 0.438
+ },
+ "validation": {
+  "windows": 20816,
+  "tau": 0.024,
+  "tau_branch": 0.011,
+  "share": {
+   "tradition": 0.531,
+   "group": 0.434,
+   "none": 0.035
+  },
+  "precision": {
+   "tradition": 0.823,
+   "group": 0.808
+  },
+  "group_by_size": {
+   "2": {
+    "share_of_windows": 0.111,
+    "precision": 0.84
+   },
+   "3": {
+    "share_of_windows": 0.052,
+    "precision": 0.674
+   },
+   "4": {
+    "share_of_windows": 0.047,
+    "precision": 0.577
+   },
+   "5": {
+    "share_of_windows": 0.014,
+    "precision": 0.718
+   },
+   "6": {
+    "share_of_windows": 0.007,
+    "precision": 0.935
+   },
+   "7": {
+    "share_of_windows": 0.108,
+    "precision": 0.866
+   },
+   "8": {
+    "share_of_windows": 0.055,
+    "precision": 0.894
+   },
+   "9": {
+    "share_of_windows": 0.041,
+    "precision": 0.889
+   }
+  },
+  "by_k": {
+   "3": {
+    "tradition": 0.394,
+    "group": 0.516
+   },
+   "5": {
+    "tradition": 0.443,
+    "group": 0.505
+   },
+   "8": {
+    "tradition": 0.498,
+    "group": 0.476
+   },
+   "10": {
+    "tradition": 0.532,
+    "group": 0.445
+   },
+   "17": {
+    "tradition": 0.609,
+    "group": 0.375
+   },
+   "25": {
+    "tradition": 0.651,
+    "group": 0.338
+   },
+   "40": {
+    "tradition": 0.689,
+    "group": 0.301
+   }
+  }
+ },
+ "orphans": {
+  "scored": 2023,
+  "tradition": 515,
+  "group": 1437,
+  "none": 71,
+  "nodes": {
+   "Arzawa / western rituals | Hattian cult layer | Kizzuwatna rituals | Kizzuwatna–Lower Land (Hurrian) | Luwian festivals (Ištanuwa, Lallupiya) | Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian)": 492,
+   "Kizzuwatna rituals": 238,
+   "Arzawa / western rituals | Kizzuwatna rituals | Kizzuwatna–Lower Land (Hurrian) | Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian)": 200,
+   "Arzawa / western rituals | Kizzuwatna rituals": 186,
+   "Hattian cult layer | Luwian festivals (Ištanuwa, Lallupiya)": 182,
+   "Arzawa / western rituals | Hattian cult layer | Kizzuwatna rituals | Kizzuwatna–Lower Land (Hurrian) | Luwian festivals (Ištanuwa, Lallupiya) | Luwian rituals (Puriyanni, Kuwattalla) | Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian) | Ḫuwaššanna festivals": 153,
+   "Arzawa / western rituals | Hattian cult layer | Kizzuwatna rituals | Kizzuwatna–Lower Land (Hurrian) | Luwian festivals (Ištanuwa, Lallupiya) | Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian) | Ḫuwaššanna festivals": 109,
+   "Hattian cult layer": 81,
+   "Kizzuwatna–Lower Land (Hurrian) | Mixed (Hurrian, Syrian, Luwian)": 70,
+   "Syro-Mesopotamia (Hurrian)": 54,
+   "Kizzuwatna–Lower Land (Hurrian)": 50,
+   "Kizzuwatna–Lower Land (Hurrian) | Mixed (Hurrian, Syrian, Luwian) | Syro-Mesopotamia (Hurrian)": 45,
+   "Luwian rituals (Puriyanni, Kuwattalla)": 42,
+   "Mixed (Hurrian, Syrian, Luwian)": 21,
+   "Arzawa / western rituals": 14,
+   "Ḫuwaššanna festivals": 12,
+   "Luwian festivals (Ištanuwa, Lallupiya)": 3
+  },
+  "group_upto5": 683
+ },
+ "all_rest": {
+  "scored": 8839,
+  "tradition": 2972,
+  "group": 5593
+ }
+}

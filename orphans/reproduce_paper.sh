@@ -87,6 +87,7 @@ O=${OUT}_literature_C_filled
 python3 run_groupings.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E13_run.log"                  # E13
 python3 run_scribes.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E14_run.log"                    # E14
 python3 run_baselines.py "$DATA/tokens_F.csv" --out "$O" --cache "$DATA/embeddings" > "$O/E15_run.log"          # E15 classifier comparison (downloads XLM-R and ByT5 from Hugging Face)
+python3 run_tree.py "$DATA/tokens_F.csv" --out "$O" --boot 1000 > "$O/E16_run.log"                                      # E16 tradition tree, classifying down the tree
 python3 compare_filled.py --main "${OUT}_literature_C" --filled "${OUT}_literature_C_filled" \
   --fill "$DATA/tokens_marks_filled.csv" > "${OUT}_literature_C_filled/comparison.txt"
 python3 run_unicode.py "$DATA/tokens_F.csv" --xml "$XML" --run "${OUT}_literature_C_filled" > "${OUT}_literature_C_filled/U_run.log"
@@ -108,5 +109,5 @@ log "paper numbers"
 XMLABS=$(cd "$XML" && pwd)
 (cd ../paper && python3 make_case_marks.py "$XMLABS/CTH 470_XML_TLH/KBo 44.52.xml" 470 \
   && python3 make_case_figures.py ../orphans/results/tlhdig04_literature_C_filled/case/case_KBo_44_52.json generated/case_data_c.tex \
-  && python3 make_numbers.py)
+  && python3 make_numbers.py && python3 figures/make_composition_tree.py)
 log "done: ../paper/generated/numbers.tex"
