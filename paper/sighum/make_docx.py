@@ -86,10 +86,11 @@ if sep:
     body = head + "REFERENCESMARKER\n\n" + app
 body = body.replace("\\bibliography{../references}", "")
 # Figure 1 (map, photo, hand copy, transliteration) goes in as one image rendered by build.sh.
-fig1 = open(os.path.join(HERE, "..", "figures", "map_fragment_fig.tex"), encoding="utf-8").read()
+FIG1 = "map_fragment_fig_cshum.tex" if "map_fragment_fig_cshum.tex" in body else "map_fragment_fig.tex"
+fig1 = open(os.path.join(HERE, "..", "figures", FIG1), encoding="utf-8").read()
 cap = fig1[fig1.index("\\caption{"):fig1.index("\\label{fig:fragment}")]
 cap = re.sub(r"\\CTH\{([^}]*)\}", r"CTH \1", cap)
-body = body.replace("\\input{../figures/map_fragment_fig.tex}",
+body = body.replace("\\input{../figures/" + FIG1 + "}",
                     "\\begin{figure}\\includegraphics{../figures/external/fig1_word.png}" + cap + "\\label{fig:fragment}\\end{figure}")
 # Word cannot show PDF figures: use the PNG rendered next to each figure PDF.
 body = re.sub(r"\\includegraphics(\[[^]]*\])?\{([^}]+)\.pdf\}",
