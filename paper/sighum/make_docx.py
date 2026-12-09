@@ -4,6 +4,7 @@ Expands the generated-number macros (\\Q, \\C, \\gentab) into plain text, then c
 citations resolved from ../references.bib. Usage: python3 make_docx.py  -> main.docx
 """
 import os
+import sys
 import re
 import subprocess
 
@@ -27,7 +28,8 @@ for line in open(os.path.join(GEN, "case_data_c.tex"), encoding="utf-8"):
     if m:
         C[m.group(1)] = m.group(2)
 
-src = open(os.path.join(HERE, "main.tex"), encoding="utf-8").read()
+STEM = sys.argv[1] if len(sys.argv) > 1 else "main"   # main (submitted version) or main_cs
+src = open(os.path.join(HERE, STEM + ".tex"), encoding="utf-8").read()
 body = src[src.index("\\title"):]          # drop the preamble (macro definitions, packages)
 body = re.sub(r"\\Q\{([^}]*)\}", lambda m: Q.get(m.group(1), f"[{m.group(1)}?]"), body)
 body = re.sub(r"\\C\{([^}]*)\}", lambda m: C.get(m.group(1), f"[{m.group(1)}?]"), body)
@@ -133,15 +135,15 @@ md = md.replace("^dig^'", "^dig^’")  # pandoc would read it back as an opening
 md = "---\nnocite: |\n  " + ", ".join("@" + k for k in ALIAS) + "\n---\n\n" + md
 md = md.replace("REFERENCESMARKER", "# References {.unnumbered}\n\n::: {#refs}\n:::\n")
 open(tmp + ".md", "w", encoding="utf-8").write(md)
-subprocess.run(["pandoc", tmp + ".md", "-f", "markdown", "--metadata", "title=" + re.search(r"\\title\{(.*?)\}\n", src, re.S).group(1).replace("\\\\", ""), "-o", os.path.join(HERE, "main.docx"), "--citeproc",
+subprocess.run(["pandoc", tmp + ".md", "-f", "markdown", "--metadata", "title=" + re.search(r"\\title\{(.*?)\}\n", src, re.S).group(1).replace("\\\\", ""), "-o", os.path.join(HERE, STEM + ".docx"), "--citeproc",
                 "--bibliography", os.path.join(HERE, "..", "references.bib"), "--number-sections"],
                check=True, cwd=HERE)
 os.remove(tmp); os.remove(tmp + ".md")
-print("wrote main.docx")
+print(f"wrote {STEM}.docx")
 
 # Word refuses a file with an empty table (a row without cells); fail here instead of in Word.
 import zipfile
-doc = zipfile.ZipFile(os.path.join(HERE, "main.docx")).read("word/document.xml").decode("utf-8")
+doc = zipfile.ZipFile(os.path.join(HERE, STEM + ".docx")).read("word/document.xml").decode("utf-8")
 for t in re.findall(r"<w:tbl>.*?</w:tbl>", doc, re.S):
     if "<w:tc>" not in t:
         raise SystemExit("main.docx has an empty table: Word will not open it")
