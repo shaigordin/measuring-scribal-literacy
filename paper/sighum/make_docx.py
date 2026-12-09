@@ -90,6 +90,7 @@ FIG1 = "map_fragment_fig_cshum.tex" if "map_fragment_fig_cshum.tex" in body else
 fig1 = open(os.path.join(HERE, "..", "figures", FIG1), encoding="utf-8").read()
 cap = fig1[fig1.index("\\caption{"):fig1.index("\\label{fig:fragment}")]
 cap = re.sub(r"\\CTH\{([^}]*)\}", r"CTH \1", cap)
+cap = re.sub(r"\\Q\{([^}]*)\}", lambda m: Q.get(m.group(1), f"[{m.group(1)}?]"), cap)
 body = body.replace("\\input{../figures/" + FIG1 + "}",
                     "\\begin{figure}\\includegraphics{../figures/external/fig1_word.png}" + cap + "\\label{fig:fragment}\\end{figure}")
 # Word cannot show PDF figures: use the PNG rendered next to each figure PDF.
