@@ -132,8 +132,8 @@ philological terms the paper uses and their machine-learning counterparts. The c
     labels shuffled within script period, and clusters found without labels compared with
     traditions, genres, compositions, scribes and dates (Sections~\ref{sec:recovery},
     \ref{sec:groupings});
-  \item assignments for every manuscript of Laroche's residual bins, each with its deciding words
-    and candidate duplicates and joins (Section~\ref{sec:orphans});
+  \item a classification of every manuscript of Laroche's residual bins, each with its deciding
+    words and candidate duplicates and joins (Section~\ref{sec:orphans}, Appendix~\ref{sec:bins});
   \item a tree of the traditions, with branch support, down which a fragment too short for a
     tradition is still assigned to a group of traditions (Section~\ref{sec:tree}).
 \end{enumerate}
@@ -501,7 +501,9 @@ QTM assigns \Q{E5.assigned} of the \Q{corpus.orphans_used} orphans, \Q{E5.top.sh
 parallels and the twenty most similar manuscripts as candidate duplicates or joins; these recover
 known duplicates well but known joins rarely (Appendix~\ref{sec:joins}).
 
-\paragraph{Laroche's bins.} The model is never told a bin's genre, yet
+\paragraph{Laroche's bins.} Beyond the orphans, QTM classifies every manuscript filed under
+Laroche's residual bins and assigns \Q{rel.all.placed} of the \Q{rel.all.texts}; the release gives
+each its deciding words and candidates. The model is never told a bin's genre, yet
 \Q{rel.500.to_kizzuwatna_hurrian.share} of the assigned fragments of \CTH{500} (Kizzuwatna rituals)
 go to the Kizzuwatna rituals or the Hurrian groups, confirming Laroche's filing (Appendix
 Table~\ref{tab:bins}). A fixed set of classes always names one \citep{koppel2011wild}: windows from
