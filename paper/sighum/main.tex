@@ -49,20 +49,20 @@
 \maketitle
 
 \begin{abstract}
-Ancient texts are sorted into many different categories: compositions, genres, textual
-traditions, scribal schools, periods. Each category is a hypothesis, and every broken text raises
-the question whether it fits one and on what evidence. I study this question on Hittite, whose
-clay tablets from Late Bronze Age Anatolia contain thousands of fragments that cannot easily be
-placed in a known composition. I present Quantitative Tradition Mapping (QTM), an open-set and
-explainable attribution method for very short, damaged texts. It counts only signs visible on the
-tablet, abstains when a margin calibrated on fragments of the same size cannot be reached, and
-splits every decision exactly over the words that decide it. QTM places \Q{E1.both.acc} of
-held-out manuscripts back in their known ritual or festival tradition, and places anew
-\Q{E5.assigned} of \Q{corpus.orphans_used} unassigned fragments at an expected precision of
-\Q{E2.precision}, with candidate parallels, duplicates and joins for each. Traditions are
-recognised by diagnostic words, much less by scribal habits. Clustered without labels, the corpus
-follows traditions first, then genres, compositions and scribes, and only rarely the date of the
-script. QTM offers a way to test any predefined category on a fragmentary corpus.
+Ancient texts are sorted into many categories: compositions, genres, textual traditions, scribal
+schools, periods. Each category is a hypothesis, and every broken text raises the question whether
+it fits one and on what evidence. In machine-learning terms this is attribution: open-set text
+classification, in which a text is assigned to a category or left undecided. I apply it to Hittite,
+whose Late Bronze Age tablets include thousands of fragments that have no known composition. I
+present Quantitative Tradition Mapping (QTM), the first attribution method for Hittite fragments. It
+counts only signs visible on the tablet, leaves a fragment undecided below a margin calibrated on
+fragments of the same size, and splits every decision exactly over the words that decide it. QTM
+returns \Q{E1.both.acc} of held-out manuscripts to their known ritual or festival tradition, and
+assigns \Q{E5.assigned} of \Q{corpus.orphans_used} unclaimed fragments at an expected precision of
+\Q{E2.precision}, each with candidate parallels, duplicates and joins. I prefer it to a slightly more
+accurate linear SVM because each decision can be checked against the traditions' own vocabulary.
+Traditions are recognised by diagnostic words rather than scribal habits. QTM offers a way to test
+any predefined category on a fragmentary corpus.
 \end{abstract}
 
 %% ==========================================================================================
