@@ -59,9 +59,10 @@ tradition over the next is below a threshold, set so that \Q{E2.precision} of de
 fragments of the same size are correct. Because the model is linear, each decision is an exact sum
 of per-word contributions, which expert philologists can check. QTM classifies \Q{E1.both.acc} of
 held-out manuscripts correctly and assigns \Q{E5.assigned} of \Q{corpus.orphans_used} unassigned
-fragments. A linear SVM is \Q{B.svm.gain} points more accurate, but its decisions are harder to
-check. The most deciding factors are diagnostic content words (deities, officials, ritual objects)
-rather than scribal spelling habits. The same test applies to any scholarly grouping of a
+fragments. The traditions themselves form a tree, through which the model assigns
+\Q{T.orph.group} more fragments to a group of traditions instead of abstaining. A linear SVM is
+\Q{B.svm.gain} points more accurate, but its decisions are harder to check. Content words decide
+(deities, officials, ritual objects), not scribal spelling habits. The same test applies to any scholarly grouping of a
 fragmentary historical corpus.
 \end{abstract}
 
