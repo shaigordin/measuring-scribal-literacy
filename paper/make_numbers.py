@@ -201,6 +201,8 @@ def main():
                         + " & ".join(pct(r["window_acc"][w]) for w in sorted(r["window_acc"], key=int))
                         + f" & {pct(r['kept_at_80'])} \\\\")
         table("baselines", rows)
+        # the cs-hum version reports only the models trained on the task (no frozen encoders)
+        table("baselines_lin", [r for r in rows if "frozen" not in r])
         so = b["svm_second_opinion"]
         for f in ("orphans", "qtm_assigned", "svm_assigned", "svm_only", "qtm_only", "both", "same"):
             put(f"B.so.{f}", num(so[f]), f"{src} svm_second_opinion.{f}")
@@ -211,6 +213,17 @@ def main():
         for k, v in (("svm", "linear SVM"), ("logreg", "logistic regression")):
             r = next(m for m in b["models"] if m["model"] == v)
             put(f"B.{k}.gain", f"{round(100 * (r['acc'] - b['models'][0]['acc']))}", f"{src} models acc difference to centroid")
+
+    # ---- the orphan of Figure 1 (KBo 24.8), for the opening of the cs-hum version
+    fp = os.path.join(RES, MAIN, "E11a_orphan_decomposition.csv")
+    if os.path.exists(fp):
+        src = f"{MAIN}/E5_orphan_placement.csv, E11a_orphan_decomposition.csv"
+        e5 = next(r for r in load(MAIN, "E5_orphan_placement.csv") if r["txtid"] == "KBo 24.8")
+        dec = next(r for r in load(MAIN, "E11a_orphan_decomposition.csv") if r["txtid"] == "KBo 24.8")
+        put("fig1.words", num(int(e5["n_words"])), src + " n_words")
+        put("fig1.assigned", e5["assigned"], src + " assigned")
+        put("fig1.runnerup", dec["runner_up"], src + " runner_up")
+        put("fig1.margin", f"{float(e5['gap']):.3f}", src + " gap")
 
     # ---- Unicode cuneiform experiments (orphans/run_unicode.py)
     fp = os.path.join(RES, MAIN, "U_unicode.json")
