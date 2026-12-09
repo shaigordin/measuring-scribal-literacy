@@ -261,6 +261,9 @@ def main():
                 continue
             put(f"T.sup.{k}", pct(n["support"]), src + f" tree branch {k} support")
             put(f"T.orph.at.{k}", num(n["orphans_here"]), src + f" tree branch {k} orphans_here")
+        if t.get("scribes"):
+            for k in ("scribes_2plus", "scribes_several_traditions", "scribes_across_main_split"):
+                put(f"T.scr.{k}", num(t["scribes"][k]), src + f" scribes.{k}")
         tree_figure(t["tree"])
 
     # ---- the orphan of Figure 1 (KBo 24.8), for the opening of the cs-hum version

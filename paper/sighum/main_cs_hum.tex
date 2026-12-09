@@ -337,9 +337,7 @@ are the logograms of the AZU priest, the offering and the table (Figure~\ref{fig
 
 \paragraph{Validation.}
 Each reference manuscript is removed from its own centroid and classified again
-(leave-one-manuscript-out). I compare accuracy with two baselines: always guessing the largest
-tradition, and the same model with shuffled labels (200 permutations, which also give a
-$p$-value).
+(leave-one-manuscript-out), against the largest tradition and shuffled labels (200 permutations).
 
 \paragraph{Word categories.}
 Word categories play no part in classification; they show afterwards what a decision rests on. I use
@@ -471,9 +469,8 @@ second closest to the western rituals ($p\Q{E10b.claim.p}$), after the Kizzuwatn
 western reading is plausible, not proven.
 
 \paragraph{Robustness.}
-Accuracy falls only slightly on spellings alone (Appendix~\ref{sec:spellings}). Tested on
-TLH\textsuperscript{dig}'s Unicode cuneiform, without the editors' readings or word division, it is
-\Q{UA.acc}, and all orphans assigned by both versions go to the same tradition
+Accuracy falls only slightly on spellings alone (Appendix~\ref{sec:spellings}), and is
+\Q{UA.acc} on TLH\textsuperscript{dig}'s Unicode cuneiform, where all orphans assigned by both versions go to the same tradition
 (Appendix~\ref{sec:unicode}). Nor do the assignments reflect script date: labels shuffled only among
 manuscripts of the same script period reach \Q{D.null.within} against \Q{D.acc}, and New Script
 centroids classify \Q{D.NStoold.acc} of the Old and Middle Script manuscripts correctly
@@ -546,7 +543,11 @@ the Luwian rituals and the Ḫuwaššanna festivals. The other seven form one gr
 (\Q{T.sup.core} support), which splits into the Hattian cult layer with the Ištanuwa and Lallupiya
 festivals, and the rituals of Kizzuwatna and the west with the Hurrian groups. The Kizzuwatna and
 the western rituals pair (\Q{T.sup.kizzwest}), and the three Hurrian groups form one branch
-(\Q{T.sup.hurrian3}); compositions nest less neatly (Appendix~\ref{sec:treeapp}).
+(\Q{T.sup.hurrian3}); compositions nest less neatly (Appendix~\ref{sec:treeapp}). Scribes cut
+across the tree: of the \Q{T.scr.scribes_2plus} signed scribes with two or more manuscripts of
+known tradition, \Q{T.scr.scribes_several_traditions} copied more than one tradition, and
+\Q{T.scr.scribes_across_main_split} of them traditions on different main branches (small
+numbers).
 
 \begin{figure}[t]
   \centering
@@ -582,8 +583,7 @@ Hattian origin.
 The manuscripts of the rituals of the AZU priest share deity names, offering terms and Hurrian
 recitations, which I call the tradition's \term{archetype}; each manuscript preserves part of that
 vocabulary, spelled in its scribe's habits, and is a \term{witness} to it. QTM recognises the
-archetype; scribes leave a weaker signal, which can be told apart because the two cut across each
-other: a scribe copied several traditions, and a tradition was copied by many scribes. The tree
+archetype; scribes leave a weaker signal and cut across the tree (Section~\ref{sec:tree}). The tree
 adds the levels above: from the root it runs from groups of traditions to the tradition (the
 archetype), the composition, the manuscript (the witness) and the scribe. It is the textual-history counterpart of a stemma, built as computer-assisted stemmatology
 builds its trees \citep{roos2009stemmatology}, but it records shared vocabulary, not descent: a

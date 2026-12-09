@@ -26,6 +26,11 @@ Same reference manuscripts, labels and tf-idf features ("both") as E1/E15.
 
 3. Orphans (CTH 470 and EBo, >= 5 legible words) and the other residual bins get the same treatment.
 
+4. Scribes. If E14_signed_manuscripts.csv (run_scribes.py) is in the run folder, each signed
+   manuscript gets its tradition (its reference label, or QTM's assignment); for every scribe with
+   at least two such manuscripts, the smallest branch of the tree that holds all his traditions is
+   found. A scribe "crosses the main split" if that branch holds more than half of the traditions.
+
 Writes E16_tree.json (tree, support, validation, orphan counts per node), E16_composition_tree.json
 (linkage of the compositions with their traditions) and E16_orphan_nodes.csv.
 
@@ -301,6 +306,30 @@ def main():
     def walk_set(n):
         return [labs[n.id]] if n.is_leaf() else walk_set(n.left) + walk_set(n.right)
 
+    # ---- 4. scribes across the tree
+    scribes = None
+    sp = os.path.join(a.out, "E14_signed_manuscripts.csv")
+    if os.path.exists(sp):
+        sg = pd.read_csv(sp, dtype=str)
+        sg = sg[sg.n_ok == "True"]
+        flat_of = dict(zip(O.txtid, O.node.where(O.level == "tradition")))
+        sg["tradition"] = [lit.get(c) or flat_of.get(t) for t, c in zip(sg.txtid, sg.cth_number)]
+        sg = sg.dropna(subset=["tradition"])
+        per = sg.groupby("scribe_key").tradition.agg(lambda x: sorted(set(x)))
+        n = sg.groupby("scribe_key").size()
+        per = per[n >= 2]
+        branch_sets = [nd[0] for nd in nodes]
+
+        def lowest(ts):
+            ts = frozenset(ts)
+            return len(ts) if len(ts) == 1 else min(len(b) for b in branch_sets if ts <= b)
+        low = {k: lowest(v) for k, v in per.items()}
+        scribes = {"manuscripts_with_tradition": int(len(sg)), "scribes_2plus": int(len(per)),
+                   "scribes_several_traditions": int(sum(len(v) > 1 for v in per)),
+                   "scribes_across_main_split": int(sum(v > len(labs) / 2 for v in low.values())),
+                   "by_scribe": {k: {"traditions": per[k], "manuscripts": int(n[k]),
+                                     "smallest_branch": low[k]} for k in per.index}}
+
     report = {"protocol": {"seed": SEED, "boot": a.boot, "linkage": "average, cosine distance",
                            "window_k": list(KS), "windows_per_k": REPS, "folds": 10,
                            "precision_target": TARGET, "min_comp_manuscripts": MIN_COMP},
@@ -316,6 +345,7 @@ def main():
                           "none": int((orph.level == "none").sum()),
                           "nodes": {k: int(v) for k, v in node_counts.items()},
                           "group_upto5": int(((orph.level == "group") & (orph.node.fillna("").str.count(r"\|") <= 4)).sum())},
+              "scribes": scribes,
               "all_rest": {"scored": int(len(O)), "tradition": int((O.level == "tradition").sum()),
                            "group": int((O.level == "group").sum())}}
     json.dump(report, open(os.path.join(a.out, "E16_tree.json"), "w"), indent=1, ensure_ascii=False)

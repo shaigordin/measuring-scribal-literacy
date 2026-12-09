@@ -777,6 +777,107 @@
   },
   "group_upto5": 683
  },
+ "scribes": {
+  "manuscripts_with_tradition": 63,
+  "scribes_2plus": 12,
+  "scribes_several_traditions": 7,
+  "scribes_across_main_split": 4,
+  "by_scribe": {
+   "attanali": {
+    "traditions": [
+     "Hattian cult layer",
+     "Kizzuwatna rituals"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 7
+   },
+   "dn-sarrumaii": {
+    "traditions": [
+     "Kizzuwatna–Lower Land (Hurrian)",
+     "Mixed (Hurrian, Syrian, Luwian)"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 2
+   },
+   "hanikkuiliii": {
+    "traditions": [
+     "Arzawa / western rituals",
+     "Kizzuwatna rituals",
+     "Kizzuwatna–Lower Land (Hurrian)"
+    ],
+    "manuscripts": 3,
+    "smallest_branch": 5
+   },
+   "hulanabi": {
+    "traditions": [
+     "Kizzuwatna–Lower Land (Hurrian)"
+    ],
+    "manuscripts": 3,
+    "smallest_branch": 1
+   },
+   "luwa": {
+    "traditions": [
+     "Kizzuwatna rituals"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 1
+   },
+   "nananza": {
+    "traditions": [
+     "Kizzuwatna rituals",
+     "Syro-Mesopotamia (Hurrian)"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 5
+   },
+   "palluwaraziti": {
+    "traditions": [
+     "Hattian cult layer",
+     "Mixed (Hurrian, Syrian, Luwian)",
+     "Palaic festivals"
+    ],
+    "manuscripts": 4,
+    "smallest_branch": 10
+   },
+   "pariziti": {
+    "traditions": [
+     "Kizzuwatna rituals"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 1
+   },
+   "talmi-tessub": {
+    "traditions": [
+     "Kizzuwatna–Lower Land (Hurrian)"
+    ],
+    "manuscripts": 3,
+    "smallest_branch": 1
+   },
+   "walwaziti": {
+    "traditions": [
+     "Kizzuwatna–Lower Land (Hurrian)"
+    ],
+    "manuscripts": 8,
+    "smallest_branch": 1
+   },
+   "zitiii": {
+    "traditions": [
+     "Kizzuwatna rituals",
+     "Ḫuwaššanna festivals"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 8
+   },
+   "zuzzu": {
+    "traditions": [
+     "Hattian cult layer",
+     "Kizzuwatna rituals"
+    ],
+    "manuscripts": 2,
+    "smallest_branch": 7
+   }
+  }
+ },
  "all_rest": {
   "scored": 8839,
   "tradition": 2972,
