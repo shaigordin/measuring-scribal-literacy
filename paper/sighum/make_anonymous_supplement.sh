@@ -4,6 +4,7 @@
 # orphans/reproduce_paper.sh runs, its hand-made inputs, the result files make_numbers.py reads, and
 # the paper's generated numbers and tables. Then removes names and project references and fails if
 # anything identifying is left. Usage: bash make_anonymous_supplement.sh OUTDIR
+# (README=anonymous_README_cs.md for the copy that goes with main_cs.tex)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=${1:-/tmp/anonymous_supplement}; S=$OUT/supplement
@@ -48,7 +49,7 @@ for f in $LABELS; do copy "$O/labels/$f" "$S/$O/labels/$f"; done
 for f in $RESULTS; do copy "$O/$f" "$S/$O/$f"; done
 for f in $PAPER; do copy "$P/$f" "$S/$P/$f"; done
 copy "$P/data/wordnet_audit_ShG.csv" "$S/$P/data/wordnet_audit_expert.csv"
-copy "$P/sighum/anonymous_README.md" "$S/README.md"
+copy "$P/sighum/${README:-anonymous_README.md}" "$S/README.md"
 printf '__pycache__/\ndata/\n' > "$S/$O/.gitignore"
 # the released dataset (every manuscript of the residual bins, placed by the main and comparison runs),
 # from the release zip that orphans/make_release.py and release_docs.py write; its README is not copied
