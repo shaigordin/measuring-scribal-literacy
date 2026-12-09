@@ -86,7 +86,10 @@ if [ "${REFRESH_KONKORDANZ:-0}" = 1 ]; then python3 -m qtm.scribes "$DATA/konkor
 O=${OUT}_literature_C_filled
 python3 run_groupings.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E13_run.log"                  # E13
 python3 run_scribes.py "$DATA/tokens_F.csv" --out "$O" --perm 200 > "$O/E14_run.log"                    # E14
-python3 run_baselines.py "$DATA/tokens_F.csv" --out "$O" --cache "$DATA/embeddings" > "$O/E15_run.log"          # E15 classifier comparison (downloads XLM-R and ByT5 from Hugging Face)
+# E15 classifier comparison; the frozen encoders (XLM-R, ByT5, downloaded from Hugging Face, slow on a CPU)
+# are reported only in the first version of the paper: ENCODERS="" skips them
+python3 run_baselines.py "$DATA/tokens_F.csv" --out "$O" --cache "$DATA/embeddings" \
+  --encoders ${ENCODERS-xlm-roberta-base google/byt5-small} > "$O/E15_run.log"
 python3 run_tree.py "$DATA/tokens_F.csv" --out "$O" --boot 1000 > "$O/E16_run.log"                                      # E16 tradition tree, classifying down the tree
 python3 compare_filled.py --main "${OUT}_literature_C" --filled "${OUT}_literature_C_filled" \
   --fill "$DATA/tokens_marks_filled.csv" > "${OUT}_literature_C_filled/comparison.txt"

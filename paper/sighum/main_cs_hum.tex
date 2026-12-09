@@ -407,7 +407,7 @@ Hurrian groups. Text restorations change little (\Q{A.E1.both.acc}).
       xtick={3,5,10,17,25,40}, xticklabels={3,5,10,17,25,40}, xmin=3, xmax=40,
       ymin=0, ymax=100, ytick={0,20,40,60,80,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
       xlabel={legible words in the fragment}, font=\footnotesize,
-      legend style={at={(0.5,-0.32)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
+      legend style={at={(0.5,-0.42)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
       legend cell align=left, grid=major, grid style={gray!20}]
       \addplot[very thick, color={rgb,255:red,176;green,74;blue,46}, mark=*, mark size=1.2pt]
         table[x=k, y=accC] {../generated/fragment_size.dat};
@@ -428,7 +428,7 @@ Hurrian groups. Text restorations change little (\Q{A.E1.both.acc}).
   \caption{Fragment size: windows cut from held-out reference manuscripts, without restorations
     unless marked. Accuracy is computed over all windows. Precision is computed only over the windows
     that are assigned, meaning those where the top tradition leads the next by more than
-    $\tau=\Q{E2.margin}$. Coverage is the share of windows that are assigned.}
+    $\tau=\Q{E2.margin}$. Share assigned: the share of windows that are assigned.}
   \label{fig:size}
 \end{figure}
 
@@ -546,16 +546,14 @@ the Luwian rituals and the Ḫuwaššanna festivals. The other seven form one gr
 (\Q{T.sup.core} support), which splits into the Hattian cult layer with the Ištanuwa and Lallupiya
 festivals, and the rituals of Kizzuwatna and the west with the Hurrian groups. The Kizzuwatna and
 the western rituals pair (\Q{T.sup.kizzwest}), and the three Hurrian groups form one branch
-(\Q{T.sup.hurrian3}). The compositions do not nest as neatly: only \Q{T.comp.onebranch} of
-\Q{T.comp.testable} traditions keep all their compositions in one branch of the composition tree
-(Appendix~\ref{sec:treeapp}).
+(\Q{T.sup.hurrian3}); compositions nest less neatly (Appendix~\ref{sec:treeapp}).
 
 \begin{figure}[t]
   \centering
   \input{../generated/tree_fig.tex}
-  \caption{The tree of the traditions. Numbers above the branchings: bootstrap support (\%). Circles
-    and red numbers: orphans assigned to a tradition (at the leaves) or only to a group (at a
-    branching), classifying down the tree.}
+  \caption{The tree of the traditions. Grey: bootstrap support of each branching (\%). Red boxes:
+    orphans assigned only to the group below a branching; right column: orphans assigned to each
+    tradition.}
   \label{fig:tree}
 \end{figure}
 
@@ -567,8 +565,7 @@ deepest group it reaches. On the windows, \Q{T.val.tradition} are assigned to a 
 \Q{T.val.group} more to a group, of which \Q{T.val.prec.group} are right (the true tradition is in
 the group; \Q{T.val.prec.pair} for groups of two). Of the \Q{T.orph.scored} orphans,
 \Q{T.orph.tradition} are assigned to a tradition and \Q{T.orph.group} more to a group,
-\Q{T.orph.group_upto5} of them to a group of five traditions or fewer: for a philologist, a
-narrower place to start.
+\Q{T.orph.group_upto5} of them to a group of five traditions or fewer.
 
 \section{Discussion and conclusion}
 \label{sec:discussion}
