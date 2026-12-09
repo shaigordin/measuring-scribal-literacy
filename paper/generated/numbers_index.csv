@@ -1403,6 +1403,56 @@ kara.selected,0,senses/senses.json horn_kara_candidates
 sense.dict,39,labels/sense_rules.csv supports_rule (checked)
 sense.dict.yes,28,labels/sense_rules.csv supports_rule (yes or partly)
 sense.dict.base,11,labels/sense_rules.csv supports_rule
+B.folds,10,tlhdig04_literature_C_filled/E15_baselines.json protocol
+B.windows.minwords,40,tlhdig04_literature_C_filled/E15_baselines.json protocol
+B.centroid.acc,83\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].acc
+B.centroid.balanced_acc,80\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].balanced_acc
+B.centroid.kept_at_80,49\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].kept_at_80
+B.centroid.k5,55\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.5
+B.centroid.k10,64\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.10
+B.centroid.k17,70\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.17
+B.centroid.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].windows
+B.logreg.acc,86\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].acc
+B.logreg.balanced_acc,76\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].balanced_acc
+B.logreg.kept_at_80,59\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].kept_at_80
+B.logreg.k5,54\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.5
+B.logreg.k10,65\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.10
+B.logreg.k17,73\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.17
+B.logreg.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].windows
+B.svm.acc,87\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].acc
+B.svm.balanced_acc,81\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].balanced_acc
+B.svm.kept_at_80,64\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].kept_at_80
+B.svm.k5,56\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.5
+B.svm.k10,67\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.10
+B.svm.k17,74\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.17
+B.svm.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].windows
+B.xlmr.acc,70\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].acc
+B.xlmr.balanced_acc,55\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].balanced_acc
+B.xlmr.kept_at_80,10\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].kept_at_80
+B.xlmr.k5,32\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.5
+B.xlmr.k10,43\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.10
+B.xlmr.k17,52\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.17
+B.xlmr.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].windows
+B.byt5.acc,57\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].acc
+B.byt5.balanced_acc,41\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].balanced_acc
+B.byt5.kept_at_80,0\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].kept_at_80
+B.byt5.k5,30\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.5
+B.byt5.k10,39\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.10
+B.byt5.k17,47\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.17
+B.byt5.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].windows
+B.so.orphans,"2{,}023",tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.orphans
+B.so.qtm_assigned,515,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_assigned
+B.so.svm_assigned,862,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_assigned
+B.so.svm_only,545,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_only
+B.so.qtm_only,198,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_only
+B.so.both,317,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.both
+B.so.same,291,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.same
+B.so.same_share,92\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.same_share
+B.so.svm_features_against_share,42\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_features_against_share
+B.so.svm_negative_weight_share,55\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_negative_weight_share
+B.so.top10shared,5,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.top10_shared_mean x 10
+B.svm.gain,4,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
+B.logreg.gain,3,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
 U.align,76\%,tlhdig04_literature_C_filled/U_unicode.json alignment
 U.align.all,74\%,tlhdig04_literature_C_filled/U_unicode.json alignment
 UA.acc,81\%,tlhdig04_literature_C_filled/U_unicode.json U_A A_analysed_only loo_acc

@@ -45,6 +45,7 @@ Run in this order by `orphans/reproduce_paper.sh`; each can also be run alone (s
 | `run_dating.py` | script date (Old, Middle, New Script, from the Konkordanz) as a rival explanation: labels shuffled within period, one period at a time, across periods (E12) | `E12_report.json` |
 | `run_groupings.py` | clusters the manuscripts without labels and compares the clusters with traditions, genre (CTH sections, also the Konkordanz's CTH numbers), compositions, script date and scribes (E13) | `E13_report.json`, `E13_agreement.csv` |
 | `run_scribes.py` | signed manuscripts: placement by scribe, family line and circle, layers, and prosopographical against textual distance (Mantel test) (E14) | `E14_report.json`, `E14_signed_manuscripts.csv` |
+| `run_baselines.py` | QTM's nearest centroid against logistic regression, a linear SVM and frozen pretrained encoders (XLM-R, ByT5) on the same manuscripts and 10-fold split; the SVM's assignments as a second opinion (E15, appendix) | `E15_baselines.json`, `E15_baselines.csv`, `E15_svm_second_opinion.csv` |
 | `stats_corpus.py` | corpus counts | `corpus_stats.json` |
 | `run_case.py` | one manuscript in detail: similarities, margin, decisive words (worked examples) | `case/case_*.json` |
 | `run_known_joins.py`, `run_join_model.py` | joins and duplicates named in the Konkordanz: where they rank; a re-ranking model (appendix) | `known_joins/`, `joins/` |
@@ -106,6 +107,8 @@ CTH 390–469 and the EBo fragments, built by the main and the comparison run.
 | `fragments.csv` | one row per manuscript: bin, legible words, status (placed, below margin, too small), the three nearest traditions with their similarity, the margin, the placed tradition, the five nearest compositions, the five and twenty nearest manuscripts, and the words of each category that count |
 | `compositions.csv`, `traditions.csv` | the compositions and traditions the fragments are compared with |
 | `summary.json` | counts per bin and status |
+
+A second opinion: `results/tlhdig04_literature_C_filled/E15_svm_second_opinion.csv` gives, for every manuscript that is not a reference manuscript (at least five legible words), QTM's assignment and that of a linear SVM trained on the same features, each with the five words that support it most. The SVM assigns more fragments but explains its decisions less directly (paper, appendix "Classifier comparison").
 
 The paper reports the orphans (CTH 470 and EBo); their rows in `fragments.csv` agree with
 `orphans/results/*/E5_orphan_placement.csv`.

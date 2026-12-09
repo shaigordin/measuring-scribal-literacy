@@ -1,0 +1,6 @@
+model,acc,balanced_acc,windows,kept_at_80,gap_at_80,seconds,window_acc_k5,window_acc_k10,window_acc_k17
+centroid (QTM),0.827,0.8,8145,0.491,0.024373336611496044,0.1,0.547,0.645,0.698
+logistic regression,0.857,0.761,8145,0.587,1.303141272325135,51.1,0.541,0.649,0.727
+linear SVM,0.87,0.814,8145,0.639,0.3496875686486848,2.6,0.565,0.672,0.745
+frozen xlm-roberta-base + logistic regression,0.696,0.554,8145,0.099,3.274599552154541,47.7,0.319,0.428,0.519
+frozen google/byt5-small + logistic regression,0.572,0.411,8145,0.0,,166.1,0.302,0.387,0.468

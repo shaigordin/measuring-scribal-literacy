@@ -175,6 +175,42 @@ def main():
             put("sense.dict.yes", sup["yes"] + sup["partly"], src + " (yes or partly)")
             put("sense.dict.base", sup["base meaning only"], src)
 
+    # ---- E15 classifier comparison (orphans/run_baselines.py)
+    fp = os.path.join(RES, MAIN, "E15_baselines.json")
+    if os.path.exists(fp):
+        b = load(MAIN, "E15_baselines.json")
+        src = f"{MAIN}/E15_baselines.json"
+        short = {"centroid (QTM)": "centroid", "logistic regression": "logreg", "linear SVM": "svm",
+                 "frozen xlm-roberta-base + logistic regression": "xlmr",
+                 "frozen google/byt5-small + logistic regression": "byt5"}
+        shown = {"centroid (QTM)": "Nearest centroid (QTM)", "logistic regression": "Logistic regression",
+                 "linear SVM": "Linear SVM",
+                 "frozen xlm-roberta-base + logistic regression": "XLM-R (frozen) + log.\\ regression",
+                 "frozen google/byt5-small + logistic regression": "ByT5 (frozen) + log.\\ regression"}
+        put("B.folds", num(b["protocol"]["folds"]), src + " protocol")
+        put("B.windows.minwords", num(b["protocol"]["window_min_words"]), src + " protocol")
+        rows = []
+        for r in b["models"]:
+            k = short[r["model"]]
+            for f in ("acc", "balanced_acc", "kept_at_80"):
+                put(f"B.{k}.{f}", pct(r[f]), f"{src} models[{r['model']}].{f}")
+            for w, v in r["window_acc"].items():
+                put(f"B.{k}.k{w}", pct(v), f"{src} models[{r['model']}].window_acc.{w}")
+            put(f"B.{k}.windows", num(r["windows"]), f"{src} models[{r['model']}].windows")
+            rows.append(f"{shown[r['model']]} & {pct(r['acc'])} & {pct(r['balanced_acc'])} & "
+                        + " & ".join(pct(r["window_acc"][w]) for w in sorted(r["window_acc"], key=int))
+                        + f" & {pct(r['kept_at_80'])} \\\\")
+        table("baselines", rows)
+        so = b["svm_second_opinion"]
+        for f in ("orphans", "qtm_assigned", "svm_assigned", "svm_only", "qtm_only", "both", "same"):
+            put(f"B.so.{f}", num(so[f]), f"{src} svm_second_opinion.{f}")
+        for f in ("same_share", "svm_features_against_share", "svm_negative_weight_share"):
+            put(f"B.so.{f}", pct(so[f]), f"{src} svm_second_opinion.{f}")
+        put("B.so.top10shared", f"{round(10 * so['top10_shared_mean'])}", f"{src} svm_second_opinion.top10_shared_mean x 10")
+        for k, v in (("svm", "linear SVM"), ("logreg", "logistic regression")):
+            r = next(m for m in b["models"] if m["model"] == v)
+            put(f"B.{k}.gain", f"{round(100 * (r['acc'] - b['models'][0]['acc']))}", f"{src} models acc difference to centroid")
+
     # ---- Unicode cuneiform experiments (orphans/run_unicode.py)
     fp = os.path.join(RES, MAIN, "U_unicode.json")
     if os.path.exists(fp):
