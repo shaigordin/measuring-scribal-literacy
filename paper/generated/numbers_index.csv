@@ -1,6 +1,11 @@
 key,value,source
 A.trad.count,10,qtm/groups.py LITERATURE
 A.trad.countword,ten,qtm/groups.py LITERATURE
+A.trad.Countword,Ten,qtm/groups.py LITERATURE
+A.fig1.words,20,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv n_words"
+A.fig1.assigned,"Luwian rituals (Puriyanni, Kuwattalla)","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv assigned"
+A.fig1.runnerup,Kizzuwatna rituals,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv runner_up"
+A.fig1.margin,0.059,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv gap"
 A.orph.cth470_texts,"1{,}922",tlhdig04_literature_A_filled/corpus_stats.json orphans.cth470_texts
 A.orph.ebo_texts,"1{,}151",tlhdig04_literature_A_filled/corpus_stats.json orphans.ebo_texts
 A.orph.orphans_total,"3{,}036",tlhdig04_literature_A_filled/corpus_stats.json orphans.orphans_total
@@ -18,118 +23,118 @@ A.bin.832,"4{,}104",tlhdig04_literature_A_filled/corpus_stats.json laroche_bins.
 A.bin.832.median,4,tlhdig04_literature_A_filled/corpus_stats.json laroche_bins.CTH 832 fragments of various content.median_words
 A.bin.residue,"1{,}043",tlhdig04_literature_A_filled/corpus_stats.json laroche_bins.CTH 390-469 rituals no study groups.texts
 A.bin.residue.median,22,tlhdig04_literature_A_filled/corpus_stats.json laroche_bins.CTH 390-469 rituals no study groups.median_words
-A.corpus.reference_texts,"3{,}888",tlhdig04_literature_A_filled/report.json corpus.reference_texts
-A.corpus.orphans_used,"2{,}036",tlhdig04_literature_A_filled/report.json corpus.orphans_used
-A.corpus.orphans_total,"2{,}898",tlhdig04_literature_A_filled/report.json corpus.orphans_total
-A.corpus.orphan_median,7,tlhdig04_literature_A_filled/report.json corpus
-A.E1.words.acc,82\%,tlhdig04_literature_A_filled/report.json E1_historical.words.acc
-A.E1.words.majority,27\%,tlhdig04_literature_A_filled/report.json E1_historical.words.majority
-A.E1.words.null_mean,14\%,tlhdig04_literature_A_filled/report.json E1_historical.words.null_mean
-A.E1.words.p,0.005,tlhdig04_literature_A_filled/report.json E1_historical.words.p
-A.E1.words.n,"1{,}795",tlhdig04_literature_A_filled/report.json E1_historical.words.n
-A.E1.words.classes,10,tlhdig04_literature_A_filled/report.json E1_historical.words.classes
+A.corpus.reference_texts,"3{,}888","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv corpus.reference_texts"
+A.corpus.orphans_used,"2{,}036","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv corpus.orphans_used"
+A.corpus.orphans_total,"2{,}898","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv corpus.orphans_total"
+A.corpus.orphan_median,7,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv corpus"
+A.E1.words.acc,82\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.acc"
+A.E1.words.majority,27\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.majority"
+A.E1.words.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.null_mean"
+A.E1.words.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.p"
+A.E1.words.n,"1{,}795","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.n"
+A.E1.words.classes,10,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.words.classes"
 A.E1base.words.acc,70\%,tlhdig04/report.json E1_historical.words.acc
 A.E1base.words.majority,23\%,tlhdig04/report.json E1_historical.words.majority
 A.E1base.words.null_mean,18\%,tlhdig04/report.json E1_historical.words.null_mean
 A.E1base.words.p,0.005,tlhdig04/report.json E1_historical.words.p
 A.E1base.words.n,"1{,}688",tlhdig04/report.json E1_historical.words.n
 A.E1base.words.classes,6,tlhdig04/report.json E1_historical.words.classes
-A.E1abs.words.acc,88\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.acc
-A.E1abs.words.majority,78\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.majority
-A.E1abs.words.null_mean,52\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.null_mean
-A.E1abs.words.p,0.005,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.p
-A.E1abs.words.n,"1{,}338",tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.n
-A.E1abs.words.classes,3,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.words.classes
-A.E1.signs.acc,84\%,tlhdig04_literature_A_filled/report.json E1_historical.signs.acc
-A.E1.signs.majority,27\%,tlhdig04_literature_A_filled/report.json E1_historical.signs.majority
-A.E1.signs.null_mean,14\%,tlhdig04_literature_A_filled/report.json E1_historical.signs.null_mean
-A.E1.signs.p,0.005,tlhdig04_literature_A_filled/report.json E1_historical.signs.p
-A.E1.signs.n,"1{,}795",tlhdig04_literature_A_filled/report.json E1_historical.signs.n
-A.E1.signs.classes,10,tlhdig04_literature_A_filled/report.json E1_historical.signs.classes
+A.E1abs.words.acc,88\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.acc"
+A.E1abs.words.majority,78\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.majority"
+A.E1abs.words.null_mean,52\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.null_mean"
+A.E1abs.words.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.p"
+A.E1abs.words.n,"1{,}338","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.n"
+A.E1abs.words.classes,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.words.classes"
+A.E1.signs.acc,84\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.acc"
+A.E1.signs.majority,27\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.majority"
+A.E1.signs.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.null_mean"
+A.E1.signs.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.p"
+A.E1.signs.n,"1{,}795","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.n"
+A.E1.signs.classes,10,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.signs.classes"
 A.E1base.signs.acc,72\%,tlhdig04/report.json E1_historical.signs.acc
 A.E1base.signs.majority,23\%,tlhdig04/report.json E1_historical.signs.majority
 A.E1base.signs.null_mean,18\%,tlhdig04/report.json E1_historical.signs.null_mean
 A.E1base.signs.p,0.005,tlhdig04/report.json E1_historical.signs.p
 A.E1base.signs.n,"1{,}688",tlhdig04/report.json E1_historical.signs.n
 A.E1base.signs.classes,6,tlhdig04/report.json E1_historical.signs.classes
-A.E1abs.signs.acc,89\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.acc
-A.E1abs.signs.majority,78\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.majority
-A.E1abs.signs.null_mean,53\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.null_mean
-A.E1abs.signs.p,0.005,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.p
-A.E1abs.signs.n,"1{,}338",tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.n
-A.E1abs.signs.classes,3,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.signs.classes
-A.E1.both.acc,84\%,tlhdig04_literature_A_filled/report.json E1_historical.both.acc
-A.E1.both.majority,27\%,tlhdig04_literature_A_filled/report.json E1_historical.both.majority
-A.E1.both.null_mean,15\%,tlhdig04_literature_A_filled/report.json E1_historical.both.null_mean
-A.E1.both.p,0.005,tlhdig04_literature_A_filled/report.json E1_historical.both.p
-A.E1.both.n,"1{,}795",tlhdig04_literature_A_filled/report.json E1_historical.both.n
-A.E1.both.classes,10,tlhdig04_literature_A_filled/report.json E1_historical.both.classes
+A.E1abs.signs.acc,89\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.acc"
+A.E1abs.signs.majority,78\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.majority"
+A.E1abs.signs.null_mean,53\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.null_mean"
+A.E1abs.signs.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.p"
+A.E1abs.signs.n,"1{,}338","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.n"
+A.E1abs.signs.classes,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.signs.classes"
+A.E1.both.acc,84\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.acc"
+A.E1.both.majority,27\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.majority"
+A.E1.both.null_mean,15\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.null_mean"
+A.E1.both.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.p"
+A.E1.both.n,"1{,}795","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.n"
+A.E1.both.classes,10,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.classes"
 A.E1base.both.acc,72\%,tlhdig04/report.json E1_historical.both.acc
 A.E1base.both.majority,23\%,tlhdig04/report.json E1_historical.both.majority
 A.E1base.both.null_mean,18\%,tlhdig04/report.json E1_historical.both.null_mean
 A.E1base.both.p,0.005,tlhdig04/report.json E1_historical.both.p
 A.E1base.both.n,"1{,}688",tlhdig04/report.json E1_historical.both.n
 A.E1base.both.classes,6,tlhdig04/report.json E1_historical.both.classes
-A.E1abs.both.acc,88\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.acc
-A.E1abs.both.majority,78\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.majority
-A.E1abs.both.null_mean,54\%,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.null_mean
-A.E1abs.both.p,0.005,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.p
-A.E1abs.both.n,"1{,}338",tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.n
-A.E1abs.both.classes,3,tlhdig04_literature_A_filled/report.json E1_abstract_670_701_832.both.classes
-A.E4.words.acc,76\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.acc
-A.E4.words.majority,27\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.majority
-A.E4.words.null_mean,14\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.null_mean
-A.E4.words.p,0.005,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.p
-A.E4.words.n,"1{,}795",tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.n
-A.E4.words.classes,10,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.words.classes
-A.E4.signs.acc,80\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.acc
-A.E4.signs.majority,27\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.majority
-A.E4.signs.null_mean,14\%,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.null_mean
-A.E4.signs.p,0.005,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.p
-A.E4.signs.n,"1{,}795",tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.n
-A.E4.signs.classes,10,tlhdig04_literature_A_filled/report.json E4_historical_no_logograms.signs.classes
+A.E1abs.both.acc,88\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.acc"
+A.E1abs.both.majority,78\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.majority"
+A.E1abs.both.null_mean,54\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.null_mean"
+A.E1abs.both.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.p"
+A.E1abs.both.n,"1{,}338","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.n"
+A.E1abs.both.classes,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_abstract_670_701_832.both.classes"
+A.E4.words.acc,76\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.acc"
+A.E4.words.majority,27\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.majority"
+A.E4.words.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.null_mean"
+A.E4.words.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.p"
+A.E4.words.n,"1{,}795","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.n"
+A.E4.words.classes,10,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.words.classes"
+A.E4.signs.acc,80\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.acc"
+A.E4.signs.majority,27\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.majority"
+A.E4.signs.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.null_mean"
+A.E4.signs.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.p"
+A.E4.signs.n,"1{,}795","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.n"
+A.E4.signs.classes,10,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E4_historical_no_logograms.signs.classes"
 A.trad.kizzuwatnalowerlandhurrian.n,325,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.kizzuwatnalowerlandhurrian.recall,79\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.kizzuwatnalowerlandhurrian.orphans,80,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.kizzuwatnalowerlandhurrian.coverage,93\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.kizzuwatnalowerlandhurrian.recall,79\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.kizzuwatnalowerlandhurrian.orphans,80,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.kizzuwatnalowerlandhurrian.coverage,93\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.syromesopotamiahurrian.n,167,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.syromesopotamiahurrian.recall,68\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.syromesopotamiahurrian.orphans,64,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.syromesopotamiahurrian.coverage,92\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.syromesopotamiahurrian.recall,68\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.syromesopotamiahurrian.orphans,64,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.syromesopotamiahurrian.coverage,92\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.mixedhurriansyrianluwian.n,202,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.mixedhurriansyrianluwian.recall,68\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.mixedhurriansyrianluwian.orphans,27,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.mixedhurriansyrianluwian.coverage,69\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.mixedhurriansyrianluwian.recall,68\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.mixedhurriansyrianluwian.orphans,27,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.mixedhurriansyrianluwian.coverage,69\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.luwianfestivalsistanuwalallupiya.n,53,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.luwianfestivalsistanuwalallupiya.recall,79\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.luwianfestivalsistanuwalallupiya.orphans,11,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.luwianfestivalsistanuwalallupiya.coverage,58\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.luwianfestivalsistanuwalallupiya.recall,79\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.luwianfestivalsistanuwalallupiya.orphans,11,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.luwianfestivalsistanuwalallupiya.coverage,58\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.huwassannafestivals.n,194,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.huwassannafestivals.recall,92\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.huwassannafestivals.orphans,14,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.huwassannafestivals.coverage,54\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.huwassannafestivals.recall,92\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.huwassannafestivals.orphans,14,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.huwassannafestivals.coverage,54\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.palaicfestivals.n,34,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.palaicfestivals.recall,79\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.palaicfestivals.orphans,3,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.palaicfestivals.coverage,26\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.palaicfestivals.recall,79\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.palaicfestivals.orphans,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.palaicfestivals.coverage,26\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.kizzuwatnarituals.n,226,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.kizzuwatnarituals.recall,91\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.kizzuwatnarituals.orphans,478,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.kizzuwatnarituals.coverage,100\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.kizzuwatnarituals.recall,91\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.kizzuwatnarituals.orphans,478,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.kizzuwatnarituals.coverage,100\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.arzawawesternrituals.n,34,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.arzawawesternrituals.recall,82\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.arzawawesternrituals.orphans,27,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.arzawawesternrituals.coverage,84\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.arzawawesternrituals.recall,82\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.arzawawesternrituals.orphans,27,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.arzawawesternrituals.coverage,84\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.luwianritualspuriyannikuwattalla.n,82,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.luwianritualspuriyannikuwattalla.recall,85\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.luwianritualspuriyannikuwattalla.orphans,49,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.luwianritualspuriyannikuwattalla.coverage,56\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
+A.trad.luwianritualspuriyannikuwattalla.recall,85\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.luwianritualspuriyannikuwattalla.orphans,49,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.luwianritualspuriyannikuwattalla.coverage,56\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
 A.trad.hattiancultlayer.n,478,tlhdig04_literature_A_filled/stats_historical.csv
-A.trad.hattiancultlayer.recall,94\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.hattiancultlayer.orphans,132,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.trad.hattiancultlayer.coverage,96\%,tlhdig04_literature_A_filled/report.json E6_archetype_coverage
-A.trad.minrecall,68\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
-A.trad.maxrecall,94\%,tlhdig04_literature_A_filled/report.json E1_historical.both.recall_by_class
+A.trad.hattiancultlayer.recall,94\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.hattiancultlayer.orphans,132,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.trad.hattiancultlayer.coverage,96\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E6_archetype_coverage"
+A.trad.minrecall,68\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
+A.trad.maxrecall,94\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E1_historical.both.recall_by_class"
 A.trad.smallest,Palaic festivals,tlhdig04_literature_A_filled/stats_historical.csv
 A.trad.smallest.n,34,tlhdig04_literature_A_filled/stats_historical.csv
 A.E2.both.k3,52\%,tlhdig04_literature_A_filled/E2_coverage_curve.csv
@@ -153,84 +158,84 @@ A.E2.words.k10,64\%,tlhdig04_literature_A_filled/E2_coverage_curve.csv
 A.E2.words.k17,72\%,tlhdig04_literature_A_filled/E2_coverage_curve.csv
 A.E2.words.k25,74\%,tlhdig04_literature_A_filled/E2_coverage_curve.csv
 A.E2.words.k40,79\%,tlhdig04_literature_A_filled/E2_coverage_curve.csv
-A.E2.margin,0.016,tlhdig04_literature_A_filled/report.json E2_abstention.margin
-A.E2.margin.lo,0.015,tlhdig04_literature_A_filled/report.json E2_abstention.margin_90ci
-A.E2.margin.hi,0.017,tlhdig04_literature_A_filled/report.json E2_abstention.margin_90ci
-A.E2.precision,80\%,tlhdig04_literature_A_filled/report.json E2_abstention
-A.E2.share,69\%,tlhdig04_literature_A_filled/report.json E2_abstention
+A.E2.margin,0.016,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E2_abstention.margin"
+A.E2.margin.lo,0.015,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E2_abstention.margin_90ci"
+A.E2.margin.hi,0.017,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E2_abstention.margin_90ci"
+A.E2.precision,80\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E2_abstention"
+A.E2.share,69\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E2_abstention"
 A.chance,10\%,1 / number of traditions
-A.E3.words.acc,51\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.acc
-A.E3.words.majority,21\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.majority
-A.E3.words.null_mean,14\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.null_mean
-A.E3.words.p,0.005,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.p
-A.E3.words.n,82,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.n
-A.E3.words.classes,8,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.words.classes
-A.E3date.words.acc,76\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.acc
-A.E3date.words.majority,83\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.majority
-A.E3date.words.null_mean,72\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.null_mean
-A.E3date.words.p,0.1592,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.p
-A.E3date.words.n,101,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.n
-A.E3date.words.classes,2,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.words.classes
-A.E3.signs.acc,58\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.acc
-A.E3.signs.majority,21\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.majority
-A.E3.signs.null_mean,14\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.null_mean
-A.E3.signs.p,0.005,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.p
-A.E3.signs.n,82,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.n
-A.E3.signs.classes,8,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.signs.classes
-A.E3date.signs.acc,74\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.acc
-A.E3date.signs.majority,83\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.majority
-A.E3date.signs.null_mean,73\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.null_mean
-A.E3date.signs.p,0.4129,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.p
-A.E3date.signs.n,101,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.n
-A.E3date.signs.classes,2,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.signs.classes
-A.E3.both.acc,57\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.acc
-A.E3.both.majority,21\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.majority
-A.E3.both.null_mean,14\%,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.null_mean
-A.E3.both.p,0.005,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.p
-A.E3.both.n,82,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.n
-A.E3.both.classes,8,tlhdig04_literature_A_filled/report.json E3_cth701_subgroups.both.classes
-A.E3date.both.acc,73\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.acc
-A.E3date.both.majority,83\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.majority
-A.E3date.both.null_mean,73\%,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.null_mean
-A.E3date.both.p,0.5423,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.p
-A.E3date.both.n,101,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.n
-A.E3date.both.classes,2,tlhdig04_literature_A_filled/report.json E3_cth701_script_date.both.classes
+A.E3.words.acc,51\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.acc"
+A.E3.words.majority,21\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.majority"
+A.E3.words.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.null_mean"
+A.E3.words.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.p"
+A.E3.words.n,82,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.n"
+A.E3.words.classes,8,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.words.classes"
+A.E3date.words.acc,76\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.acc"
+A.E3date.words.majority,83\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.majority"
+A.E3date.words.null_mean,72\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.null_mean"
+A.E3date.words.p,0.1592,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.p"
+A.E3date.words.n,101,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.n"
+A.E3date.words.classes,2,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.words.classes"
+A.E3.signs.acc,58\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.acc"
+A.E3.signs.majority,21\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.majority"
+A.E3.signs.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.null_mean"
+A.E3.signs.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.p"
+A.E3.signs.n,82,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.n"
+A.E3.signs.classes,8,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.signs.classes"
+A.E3date.signs.acc,74\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.acc"
+A.E3date.signs.majority,83\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.majority"
+A.E3date.signs.null_mean,73\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.null_mean"
+A.E3date.signs.p,0.4129,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.p"
+A.E3date.signs.n,101,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.n"
+A.E3date.signs.classes,2,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.signs.classes"
+A.E3.both.acc,57\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.acc"
+A.E3.both.majority,21\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.majority"
+A.E3.both.null_mean,14\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.null_mean"
+A.E3.both.p,0.005,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.p"
+A.E3.both.n,82,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.n"
+A.E3.both.classes,8,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_subgroups.both.classes"
+A.E3date.both.acc,73\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.acc"
+A.E3date.both.majority,83\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.majority"
+A.E3date.both.null_mean,73\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.null_mean"
+A.E3date.both.p,0.5423,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.p"
+A.E3date.both.n,101,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.n"
+A.E3date.both.classes,2,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E3_cth701_script_date.both.classes"
 A.E3.unclassified,53,tlhdig04_literature_A_filled/E3_701_unclassified_nearest.csv rows
-A.E5.assigned,885,tlhdig04_literature_A_filled/report.json E5_orphans.assigned
-A.E5.abstained,"1{,}151",tlhdig04_literature_A_filled/report.json E5_orphans.abstained
-A.E5.assigned.lo,847,tlhdig04_literature_A_filled/report.json E5_orphans.assigned_at_margin_90ci
-A.E5.assigned.hi,945,tlhdig04_literature_A_filled/report.json E5_orphans.assigned_at_margin_90ci
-A.E5.top,Kizzuwatna rituals,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.E5.top.n,478,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.E5.top.share,54\%,tlhdig04_literature_A_filled/report.json E5_orphans.by_tradition
-A.E5b.res.texts,614,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue
-A.E5b.res.assigned,322,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue
-A.E5b.res.kizz,267,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue
-A.E5b.res.hurrian,7,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue
-A.E5b.res.kizzuwatnalowerlandhurrian,3,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.syromesopotamiahurrian,1,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.mixedhurriansyrianluwian,3,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.luwianfestivalsistanuwalallupiya,5,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.huwassannafestivals,1,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.palaicfestivals,0,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.kizzuwatnarituals,267,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.arzawawesternrituals,19,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.luwianritualspuriyannikuwattalla,6,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.res.hattiancultlayer,17,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 390–469 residue.by_tradition
-A.E5b.c500.texts,246,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments
-A.E5b.c500.assigned,149,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments
-A.E5b.c500.kizz,64,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments
-A.E5b.c500.hurrian,83,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments
-A.E5b.c500.kizzuwatnalowerlandhurrian,35,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.syromesopotamiahurrian,34,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.mixedhurriansyrianluwian,14,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.luwianfestivalsistanuwalallupiya,0,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.huwassannafestivals,0,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.palaicfestivals,0,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.kizzuwatnarituals,64,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.arzawawesternrituals,0,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.luwianritualspuriyannikuwattalla,1,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
-A.E5b.c500.hattiancultlayer,1,tlhdig04_literature_A_filled/report.json E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition
+A.E5.assigned,885,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.assigned"
+A.E5.abstained,"1{,}151","tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.abstained"
+A.E5.assigned.lo,847,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.assigned_at_margin_90ci"
+A.E5.assigned.hi,945,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.assigned_at_margin_90ci"
+A.E5.top,Kizzuwatna rituals,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.E5.top.n,478,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.E5.top.share,54\%,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5_orphans.by_tradition"
+A.E5b.res.texts,614,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue"
+A.E5b.res.assigned,322,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue"
+A.E5b.res.kizz,267,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue"
+A.E5b.res.hurrian,7,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue"
+A.E5b.res.kizzuwatnalowerlandhurrian,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.syromesopotamiahurrian,1,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.mixedhurriansyrianluwian,3,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.luwianfestivalsistanuwalallupiya,5,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.huwassannafestivals,1,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.palaicfestivals,0,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.kizzuwatnarituals,267,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.arzawawesternrituals,19,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.luwianritualspuriyannikuwattalla,6,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.res.hattiancultlayer,17,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 390–469 residue.by_tradition"
+A.E5b.c500.texts,246,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments"
+A.E5b.c500.assigned,149,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments"
+A.E5b.c500.kizz,64,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments"
+A.E5b.c500.hurrian,83,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments"
+A.E5b.c500.kizzuwatnalowerlandhurrian,35,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.syromesopotamiahurrian,34,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.mixedhurriansyrianluwian,14,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.luwianfestivalsistanuwalallupiya,0,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.huwassannafestivals,0,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.palaicfestivals,0,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.kizzuwatnarituals,64,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.arzawawesternrituals,0,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.luwianritualspuriyannikuwattalla,1,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
+A.E5b.c500.hattiancultlayer,1,"tlhdig04_literature_A_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv E5b_residue.CTH 500 Kizzuwatna fragments.by_tradition"
 A.E7.logograms.acc,70\%,tlhdig04_literature_A_filled/E7_report.json E7a_layers.logograms.acc
 A.E7.logograms.majority,24\%,tlhdig04_literature_A_filled/E7_report.json E7a_layers.logograms.majority
 A.E7.logograms.null_mean,11\%,tlhdig04_literature_A_filled/E7_report.json E7a_layers.logograms.null_mean
@@ -1374,6 +1379,7 @@ A.case.kbo5754.placed,placed,tlhdig04_literature_A_filled/case/case_KBo_57_54.js
 A.case.kbo5754.luwian,0.30,tlhdig04_literature_A_filled/case/case_KBo_57_54.json similarity
 trad.count,10,qtm/groups.py LITERATURE
 trad.countword,ten,qtm/groups.py LITERATURE
+trad.Countword,Ten,qtm/groups.py LITERATURE
 fill.tlhdig,"87{,}544",tlhdig04_literature_C_filled/comparison.json filled_words
 fill.ediana,"1{,}109",tlhdig04_literature_C_filled/comparison.json filled_words
 wn.cov.types,30\%,wordnet_check/wordnet_check.json coverage
@@ -1401,6 +1407,101 @@ kara.selected,0,senses/senses.json horn_kara_candidates
 sense.dict,39,labels/sense_rules.csv supports_rule (checked)
 sense.dict.yes,28,labels/sense_rules.csv supports_rule (yes or partly)
 sense.dict.base,11,labels/sense_rules.csv supports_rule
+B.folds,10,tlhdig04_literature_C_filled/E15_baselines.json protocol
+B.windows.minwords,40,tlhdig04_literature_C_filled/E15_baselines.json protocol
+B.centroid.acc,83\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].acc
+B.centroid.balanced_acc,80\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].balanced_acc
+B.centroid.kept_at_80,49\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].kept_at_80
+B.centroid.k5,55\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.5
+B.centroid.k10,64\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.10
+B.centroid.k17,70\%,tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].window_acc.17
+B.centroid.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[centroid (QTM)].windows
+B.logreg.acc,86\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].acc
+B.logreg.balanced_acc,76\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].balanced_acc
+B.logreg.kept_at_80,59\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].kept_at_80
+B.logreg.k5,54\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.5
+B.logreg.k10,65\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.10
+B.logreg.k17,73\%,tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].window_acc.17
+B.logreg.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[logistic regression].windows
+B.svm.acc,87\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].acc
+B.svm.balanced_acc,81\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].balanced_acc
+B.svm.kept_at_80,64\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].kept_at_80
+B.svm.k5,56\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.5
+B.svm.k10,67\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.10
+B.svm.k17,74\%,tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].window_acc.17
+B.svm.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[linear SVM].windows
+B.xlmr.acc,70\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].acc
+B.xlmr.balanced_acc,55\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].balanced_acc
+B.xlmr.kept_at_80,10\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].kept_at_80
+B.xlmr.k5,32\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.5
+B.xlmr.k10,43\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.10
+B.xlmr.k17,52\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].window_acc.17
+B.xlmr.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[frozen xlm-roberta-base + logistic regression].windows
+B.byt5.acc,57\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].acc
+B.byt5.balanced_acc,41\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].balanced_acc
+B.byt5.kept_at_80,0\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].kept_at_80
+B.byt5.k5,30\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.5
+B.byt5.k10,39\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.10
+B.byt5.k17,47\%,tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].window_acc.17
+B.byt5.windows,"8{,}145",tlhdig04_literature_C_filled/E15_baselines.json models[frozen google/byt5-small + logistic regression].windows
+B.so.orphans,"2{,}023",tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.orphans
+B.so.qtm_assigned,515,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_assigned
+B.so.svm_assigned,862,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_assigned
+B.so.svm_only,545,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_only
+B.so.qtm_only,198,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_only
+B.so.both,317,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.both
+B.so.same,291,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.same
+B.so.same_share,92\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.same_share
+B.so.svm_features_against_share,44\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_features_against_share
+B.so.svm_negative_weight_share,55\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_negative_weight_share
+B.so.qtm_features_against_share,35\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_features_against_share
+B.so.svm_against_to_for_mass,72\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.svm_against_to_for_mass
+B.so.qtm_against_to_for_mass,40\%,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.qtm_against_to_for_mass
+B.so.top10shared,5,tlhdig04_literature_C_filled/E15_baselines.json svm_second_opinion.top10_shared_mean x 10
+B.svm.gain,4,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
+B.logreg.gain,3,tlhdig04_literature_C_filled/E15_baselines.json models acc difference to centroid
+T.boot,"1{,}000",tlhdig04_literature_C_filled/E16_tree.json protocol.boot
+T.taub,0.011,tlhdig04_literature_C_filled/E16_tree.json validation.tau_branch
+T.val.tradition,53\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.tradition
+T.val.group,43\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.group
+T.val.none,4\%,tlhdig04_literature_C_filled/E16_tree.json validation.share.none
+T.val.prec.tradition,82\%,tlhdig04_literature_C_filled/E16_tree.json validation.precision.tradition
+T.val.prec.group,81\%,tlhdig04_literature_C_filled/E16_tree.json validation.precision.group
+T.val.prec.pair,84\%,tlhdig04_literature_C_filled/E16_tree.json validation.group_by_size.2
+T.val.k3.group,52\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.3.group
+T.val.k3.tradition,39\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.3.tradition
+T.val.k10.group,44\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.10.group
+T.val.k10.tradition,53\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.10.tradition
+T.val.k40.group,30\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.40.group
+T.val.k40.tradition,69\%,tlhdig04_literature_C_filled/E16_tree.json validation.by_k.40.tradition
+T.orph.scored,"2{,}023",tlhdig04_literature_C_filled/E16_tree.json orphans.scored
+T.orph.tradition,515,tlhdig04_literature_C_filled/E16_tree.json orphans.tradition
+T.orph.group,"1{,}437",tlhdig04_literature_C_filled/E16_tree.json orphans.group
+T.orph.none,71,tlhdig04_literature_C_filled/E16_tree.json orphans.none
+T.orph.group_upto5,683,tlhdig04_literature_C_filled/E16_tree.json orphans.group_upto5
+T.orph.any,"1{,}952",tlhdig04_literature_C_filled/E16_tree.json orphans.tradition+group
+T.comp.n,80,tlhdig04_literature_C_filled/E16_tree.json compositions.n
+T.comp.onebranch,1,tlhdig04_literature_C_filled/E16_tree.json compositions.monophyly
+T.comp.testable,10,tlhdig04_literature_C_filled/E16_tree.json compositions.monophyly
+T.sup.hurrian,99\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian support
+T.orph.at.hurrian,70,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian orphans_here
+T.sup.hurrian3,83\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian3 support
+T.orph.at.hurrian3,45,tlhdig04_literature_C_filled/E16_tree.json tree branch hurrian3 orphans_here
+T.sup.kizzwest,84\%,tlhdig04_literature_C_filled/E16_tree.json tree branch kizzwest support
+T.orph.at.kizzwest,186,tlhdig04_literature_C_filled/E16_tree.json tree branch kizzwest orphans_here
+T.sup.hattluw,55\%,tlhdig04_literature_C_filled/E16_tree.json tree branch hattluw support
+T.orph.at.hattluw,182,tlhdig04_literature_C_filled/E16_tree.json tree branch hattluw orphans_here
+T.sup.rituals,36\%,tlhdig04_literature_C_filled/E16_tree.json tree branch rituals support
+T.orph.at.rituals,200,tlhdig04_literature_C_filled/E16_tree.json tree branch rituals orphans_here
+T.sup.core,93\%,tlhdig04_literature_C_filled/E16_tree.json tree branch core support
+T.orph.at.core,492,tlhdig04_literature_C_filled/E16_tree.json tree branch core orphans_here
+T.scr.scribes_2plus,12,tlhdig04_literature_C_filled/E16_tree.json scribes.scribes_2plus
+T.scr.scribes_several_traditions,7,tlhdig04_literature_C_filled/E16_tree.json scribes.scribes_several_traditions
+T.scr.scribes_across_main_split,4,tlhdig04_literature_C_filled/E16_tree.json scribes.scribes_across_main_split
+fig1.words,20,"tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv n_words"
+fig1.assigned,"Luwian rituals (Puriyanni, Kuwattalla)","tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv assigned"
+fig1.runnerup,Kizzuwatna rituals,"tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv runner_up"
+fig1.margin,0.071,"tlhdig04_literature_C_filled/E5_orphan_placement.csv, E11a_orphan_decomposition.csv gap"
 U.align,76\%,tlhdig04_literature_C_filled/U_unicode.json alignment
 U.align.all,74\%,tlhdig04_literature_C_filled/U_unicode.json alignment
 UA.acc,81\%,tlhdig04_literature_C_filled/U_unicode.json U_A A_analysed_only loo_acc

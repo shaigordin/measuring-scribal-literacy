@@ -1,0 +1,110 @@
+{
+ "protocol": {
+  "folds": 10,
+  "seed": 0,
+  "texts": 1643,
+  "classes": 10,
+  "window_k": [
+   5,
+   10,
+   17
+  ],
+  "windows_per_k": 3,
+  "window_min_words": 40,
+  "precision_target": 0.8,
+  "C_chosen": {
+   "LogisticRegression": 100.0,
+   "LinearSVC": 10.0
+  }
+ },
+ "models": [
+  {
+   "model": "centroid (QTM)",
+   "acc": 0.827,
+   "balanced_acc": 0.8,
+   "windows": 8145,
+   "window_acc": {
+    "5": 0.547,
+    "10": 0.645,
+    "17": 0.698
+   },
+   "kept_at_80": 0.491,
+   "gap_at_80": 0.024373336611496044,
+   "seconds": 0.1
+  },
+  {
+   "model": "logistic regression",
+   "acc": 0.857,
+   "balanced_acc": 0.761,
+   "windows": 8145,
+   "window_acc": {
+    "5": 0.541,
+    "10": 0.649,
+    "17": 0.727
+   },
+   "kept_at_80": 0.587,
+   "gap_at_80": 1.303141272325135,
+   "seconds": 53.0
+  },
+  {
+   "model": "linear SVM",
+   "acc": 0.87,
+   "balanced_acc": 0.814,
+   "windows": 8145,
+   "window_acc": {
+    "5": 0.565,
+    "10": 0.672,
+    "17": 0.745
+   },
+   "kept_at_80": 0.639,
+   "gap_at_80": 0.34968728765767987,
+   "seconds": 2.9
+  },
+  {
+   "model": "frozen xlm-roberta-base + logistic regression",
+   "acc": 0.696,
+   "balanced_acc": 0.554,
+   "windows": 8145,
+   "window_acc": {
+    "5": 0.319,
+    "10": 0.428,
+    "17": 0.519
+   },
+   "kept_at_80": 0.099,
+   "gap_at_80": 3.274599552154541,
+   "seconds": 46.8
+  },
+  {
+   "model": "frozen google/byt5-small + logistic regression",
+   "acc": 0.572,
+   "balanced_acc": 0.411,
+   "windows": 8145,
+   "window_acc": {
+    "5": 0.302,
+    "10": 0.387,
+    "17": 0.468
+   },
+   "kept_at_80": 0.0,
+   "gap_at_80": null,
+   "seconds": 141.1
+  }
+ ],
+ "svm_second_opinion": {
+  "svm_C": 10.0,
+  "orphans": 2023,
+  "qtm_assigned": 515,
+  "svm_assigned": 862,
+  "svm_only": 545,
+  "qtm_only": 198,
+  "both": 317,
+  "same": 291,
+  "same_share": 0.918,
+  "top10_shared_mean": 0.535,
+  "svm_features_against_share": 0.444,
+  "qtm_features_against_share": 0.353,
+  "svm_against_to_for_mass": 0.717,
+  "qtm_against_to_for_mass": 0.398,
+  "svm_negative_weight_share": 0.549,
+  "centroid_negative_weight_share": 0.0
+ }
+}

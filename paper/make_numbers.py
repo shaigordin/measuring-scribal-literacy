@@ -119,6 +119,7 @@ def main():
     words = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
              9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
     put("trad.countword", words.get(len(trad), len(trad)), "qtm/groups.py LITERATURE")
+    put("trad.Countword", str(words.get(len(trad), len(trad))).capitalize(), "qtm/groups.py LITERATURE")
 
     # ---- lemma filling (filled version of C only)
     fp = os.path.join(RES, MAIN, "comparison.json")
@@ -173,6 +174,108 @@ def main():
             put("sense.dict", sup["yes"] + sup["partly"] + sup["base meaning only"], src + " (checked)")
             put("sense.dict.yes", sup["yes"] + sup["partly"], src + " (yes or partly)")
             put("sense.dict.base", sup["base meaning only"], src)
+
+    # ---- E15 classifier comparison (orphans/run_baselines.py)
+    fp = os.path.join(RES, MAIN, "E15_baselines.json")
+    if os.path.exists(fp):
+        b = load(MAIN, "E15_baselines.json")
+        src = f"{MAIN}/E15_baselines.json"
+        short = {"centroid (QTM)": "centroid", "logistic regression": "logreg", "linear SVM": "svm",
+                 "frozen xlm-roberta-base + logistic regression": "xlmr",
+                 "frozen google/byt5-small + logistic regression": "byt5"}
+        shown = {"centroid (QTM)": "Nearest centroid (QTM)", "logistic regression": "Logistic regression",
+                 "linear SVM": "Linear SVM",
+                 "frozen xlm-roberta-base + logistic regression": "XLM-R (frozen) + log.\\ regression",
+                 "frozen google/byt5-small + logistic regression": "ByT5 (frozen) + log.\\ regression"}
+        put("B.folds", num(b["protocol"]["folds"]), src + " protocol")
+        put("B.windows.minwords", num(b["protocol"]["window_min_words"]), src + " protocol")
+        rows = []
+        for r in b["models"]:
+            k = short[r["model"]]
+            for f in ("acc", "balanced_acc", "kept_at_80"):
+                put(f"B.{k}.{f}", pct(r[f]), f"{src} models[{r['model']}].{f}")
+            for w, v in r["window_acc"].items():
+                put(f"B.{k}.k{w}", pct(v), f"{src} models[{r['model']}].window_acc.{w}")
+            put(f"B.{k}.windows", num(r["windows"]), f"{src} models[{r['model']}].windows")
+            rows.append(f"{shown[r['model']]} & {pct(r['acc'])} & {pct(r['balanced_acc'])} & "
+                        + " & ".join(pct(r["window_acc"][w]) for w in sorted(r["window_acc"], key=int))
+                        + f" & {pct(r['kept_at_80'])} \\\\")
+        table("baselines", rows)
+        # the cs-hum version reports only the models trained on the task (no frozen encoders)
+        table("baselines_lin", [r for r in rows if "frozen" not in r])
+        so = b["svm_second_opinion"]
+        for f in ("orphans", "qtm_assigned", "svm_assigned", "svm_only", "qtm_only", "both", "same"):
+            put(f"B.so.{f}", num(so[f]), f"{src} svm_second_opinion.{f}")
+        for f in ("same_share", "svm_features_against_share", "svm_negative_weight_share",
+                  "qtm_features_against_share", "svm_against_to_for_mass", "qtm_against_to_for_mass"):
+            put(f"B.so.{f}", pct(so[f]), f"{src} svm_second_opinion.{f}")
+        put("B.so.top10shared", f"{round(10 * so['top10_shared_mean'])}", f"{src} svm_second_opinion.top10_shared_mean x 10")
+        for k, v in (("svm", "linear SVM"), ("logreg", "logistic regression")):
+            r = next(m for m in b["models"] if m["model"] == v)
+            put(f"B.{k}.gain", f"{round(100 * (r['acc'] - b['models'][0]['acc']))}", f"{src} models acc difference to centroid")
+
+    # ---- E16 tradition tree (orphans/run_tree.py): numbers and the tree figure
+    fp = os.path.join(RES, MAIN, "E16_tree.json")
+    if os.path.exists(fp):
+        t = load(MAIN, "E16_tree.json")
+        src = f"{MAIN}/E16_tree.json"
+        v = t["validation"]
+        put("T.boot", num(t["protocol"]["boot"]), src + " protocol.boot")
+        put("T.taub", f"{v['tau_branch']:.3f}", src + " validation.tau_branch")
+        for k in ("tradition", "group", "none"):
+            put(f"T.val.{k}", pct(v["share"].get(k, 0)), src + f" validation.share.{k}")
+        for k in ("tradition", "group"):
+            put(f"T.val.prec.{k}", pct(v["precision"][k]), src + f" validation.precision.{k}")
+        put("T.val.prec.pair", pct(v["group_by_size"]["2"]["precision"]), src + " validation.group_by_size.2")
+        for k in ("3", "10", "40"):
+            put(f"T.val.k{k}.group", pct(v["by_k"][k]["group"]), src + f" validation.by_k.{k}.group")
+            put(f"T.val.k{k}.tradition", pct(v["by_k"][k]["tradition"]), src + f" validation.by_k.{k}.tradition")
+        o = t["orphans"]
+        for k in ("scored", "tradition", "group", "none", "group_upto5"):
+            put(f"T.orph.{k}", num(o[k]), src + f" orphans.{k}")
+        put("T.orph.any", num(o["tradition"] + o["group"]), src + " orphans.tradition+group")
+        mono = t["compositions"]["monophyly"]
+        put("T.comp.n", num(t["compositions"]["n"]), src + " compositions.n")
+        put("T.comp.onebranch", num(sum(1 for m in mono.values() if m["one_branch"])), src + " compositions.monophyly")
+        put("T.comp.testable", num(sum(1 for m in mono.values() if m["one_branch"] is not None)), src + " compositions.monophyly")
+        # branches, by their members
+        found = {}
+
+        def walk(n):
+            if "leaf" in n:
+                return
+            found[frozenset(n["members"])] = n
+            for c in n["children"]:
+                walk(c)
+        walk(t["tree"])
+        H = ["Kizzuwatna–Lower Land (Hurrian)", "Mixed (Hurrian, Syrian, Luwian)", "Syro-Mesopotamia (Hurrian)"]
+        named = {"hurrian": H[:2], "hurrian3": H, "kizzwest": ["Kizzuwatna rituals", "Arzawa / western rituals"],
+                 "hattluw": ["Hattian cult layer", "Luwian festivals (Ištanuwa, Lallupiya)"],
+                 "rituals": H + ["Kizzuwatna rituals", "Arzawa / western rituals"],
+                 "core": H + ["Kizzuwatna rituals", "Arzawa / western rituals", "Hattian cult layer",
+                              "Luwian festivals (Ištanuwa, Lallupiya)"]}
+        for k, mem in named.items():
+            n = found.get(frozenset(mem))
+            if n is None:
+                print(f"E16: branch {k} not in the tree")
+                continue
+            put(f"T.sup.{k}", pct(n["support"]), src + f" tree branch {k} support")
+            put(f"T.orph.at.{k}", num(n["orphans_here"]), src + f" tree branch {k} orphans_here")
+        if t.get("scribes"):
+            for k in ("scribes_2plus", "scribes_several_traditions", "scribes_across_main_split"):
+                put(f"T.scr.{k}", num(t["scribes"][k]), src + f" scribes.{k}")
+        tree_figure(t["tree"])
+
+    # ---- the orphan of Figure 1 (KBo 24.8), for the opening of the cs-hum version
+    fp = os.path.join(RES, MAIN, "E11a_orphan_decomposition.csv")
+    if os.path.exists(fp):
+        src = f"{MAIN}/E5_orphan_placement.csv, E11a_orphan_decomposition.csv"
+        e5 = next(r for r in load(MAIN, "E5_orphan_placement.csv") if r["txtid"] == "KBo 24.8")
+        dec = next(r for r in load(MAIN, "E11a_orphan_decomposition.csv") if r["txtid"] == "KBo 24.8")
+        put("fig1.words", num(int(e5["n_words"])), src + " n_words")
+        put("fig1.assigned", e5["assigned"], src + " assigned")
+        put("fig1.runnerup", dec["runner_up"], src + " runner_up")
+        put("fig1.margin", f"{float(e5['gap']):.3f}", src + " gap")
 
     # ---- Unicode cuneiform experiments (orphans/run_unicode.py)
     fp = os.path.join(RES, MAIN, "U_unicode.json")
@@ -916,6 +1019,67 @@ def write(ntrad):
         w.writerows(INDEX)
     print(f"{len(INDEX)} numbers, {ntrad} traditions -> {OUT}")
 
+
+
+def tree_figure(tree, width=3.0, step=0.43):
+    """TikZ tree of the traditions (E16), drawn as a cladogram: root on the left, leaves aligned on the
+    right, each branching placed by its height (levels of branching below it), so every branch has room
+    for its labels. On the branch leading into each branching: its bootstrap support (grey, %) on the
+    side of its sibling, and, in a red box on the other side (where no line runs), the orphans assigned
+    only to that group; after each tradition, in red, the orphans assigned to it.
+    Written to generated/tree_fig.tex."""
+    N = len(tree["members"])
+
+    def height(n):
+        n["_h"] = 0 if "leaf" in n else 1 + max(height(c) for c in n["children"])
+        return n["_h"]
+    H = height(tree)
+    X = lambda n: width * (H - n["_h"]) / H
+    out, leaves = [], []
+
+    def place(n):
+        if "leaf" in n:
+            y = -step * len(leaves)
+            leaves.append(n)
+            n["_y"] = y
+            return width, y
+        pts = [place(c) for c in n["children"]]
+        x = X(n)
+        ys = [p[1] for p in pts]
+        out.append(f"\\draw[treeline] ({x:.3f},{ys[0]:.3f}) -- ({x:.3f},{ys[1]:.3f});")
+        for (cx, cy) in pts:
+            out.append(f"\\draw[treeline] ({x:.3f},{cy:.3f}) -- ({cx:.3f},{cy:.3f});")
+        n["_y"] = sum(ys) / 2
+        for c, (cx, cy) in zip(n["children"], pts):
+            if "leaf" in c:
+                continue
+            sib = pts[1][1] if c is n["children"][0] else pts[0][1]
+            above_sib = sib > cy          # sibling lies above: the parent's vertical line runs up
+            sup_anchor, box_anchor = ("south east", "north east") if above_sib else ("north east", "south east")
+            if len(c["members"]) < N:
+                out.append(f"\\node[support, anchor={sup_anchor}] at ({cx:.3f},{cy:.3f}) {{{round(100 * c['support'])}}};")
+            if c["orphans_here"]:
+                out.append(f"\\node[orphbox, anchor={box_anchor}] at ({cx - 0.03:.3f},{cy:.3f}) {{{c['orphans_here']}}};")
+        return x, n["_y"]
+    place(tree)
+    if tree.get("orphans_here"):
+        out.append(f"\\node[orphbox, anchor=east] at ({-0.05:.3f},{tree['_y']:.3f}) {{{tree['orphans_here']}}};")
+    for i, n in enumerate(leaves):
+        y = -step * i
+        name = tex_escape(SHORT.get(n["leaf"], n["leaf"]).replace("Kizzuwatna and Lower Land", "Kizz. and Lower Land"))
+        out.append(f"\\node[leafname] at ({width + 0.08:.3f},{y:.3f}) {{{name}}};")
+        out.append(f"\\node[leafnum] at ({width + 4.55:.3f},{y:.3f}) {{{n['orphans']}}};")
+    out.append(f"\\node[leafnum, font=\\scriptsize\\itshape] at ({width + 4.55:.3f},{step * 0.95:.3f}) {{orphans}};")
+    head = ("% generated by make_numbers.py from E16_tree.json; do not edit\n"
+            "\\begin{tikzpicture}[treeline/.style={line width=0.7pt, color=black!80},\n"
+            "  support/.style={font=\\scriptsize, color=black!55, inner sep=1.5pt},\n"
+            "  orphbox/.style={font=\\scriptsize\\bfseries, color=white, fill=orphcol, rounded corners=1.5pt,\n"
+            "    inner sep=1.2pt, outer sep=1.2pt},\n"
+            "  leafname/.style={font=\\footnotesize, anchor=west, inner sep=1pt},\n"
+            "  leafnum/.style={font=\\footnotesize\\bfseries, color=orphcol, anchor=east, inner sep=1pt}]\n"
+            "\\definecolor{orphcol}{RGB}{176,74,46}\n")
+    with open(os.path.join(OUT, "tree_fig.tex"), "w", encoding="utf-8") as f:
+        f.write(head + label("\n".join(out)) + "\n\\end{tikzpicture}\n")
 
 
 def wc_translit(t):
