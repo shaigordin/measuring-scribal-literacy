@@ -243,7 +243,7 @@ them on a restored \textsuperscript{MUNUS}ŠU.GI. I thus count only the signs vi
 at least half its signs survive, or if the same word survives at least half-preserved elsewhere in
 the same text. Sign sequences never span a missing sign. This text (\term{without restorations})
 is used throughout; the editors' full text (\term{with restorations}) serves as a comparison. Results
-are in the supplementary material.
+are in the supplementary material.\footnote{\url{https://anonymous.4open.science/r/qtm-supplement-1747/}}
 
 \paragraph{Orphans.}
 The orphans, the unlabelled test items, come from \CTH{470}, the bin for rituals, whose
@@ -451,8 +451,7 @@ centroids classify \Q{D.NStoold.acc} of the Old and Middle Script manuscripts co
 On the same features and folds, logistic regression and a linear SVM are \Q{B.logreg.gain} and
 \Q{B.svm.gain} points more accurate than QTM (Table~\ref{tab:baselines}). Their balanced accuracy,
 which weighs the small traditions equally, is about the same (\Q{B.logreg.balanced_acc} and
-\Q{B.svm.balanced_acc}, against \Q{B.centroid.balanced_acc}). The SVM keeps more short windows at
-the same precision. But its weights are learned to separate the traditions, and
+\Q{B.svm.balanced_acc}, against \Q{B.centroid.balanced_acc}). But its weights are learned to separate the traditions, and
 \Q{B.so.svm_negative_weight_share} of them are evidence against a tradition. QTM's terms are
 differences between what two traditions write on average, the comparison a philologist makes. I
 therefore keep QTM as the main model and release the SVM's assignments as a second opinion. Where
