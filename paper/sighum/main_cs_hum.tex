@@ -175,22 +175,23 @@ dialect identification \citep{jauhiainen2019cuneiform}, dating tablets by their 
 Hittite, images have been used to assign stele fragments to their cities \citep{kayikci2026stele}
 and to tell apart two scribal hands on one tablet \citep{kohmoto2025cnn}.
 \citet{simonjetz2024reconstruction} link cuneiform fragments in the eBL dataset to known Babylonian
-compositions and to other fragments by shared sign sequences. These studies use a fixed set of
-classes and always decide. No other study assigns Hittite fragments to traditions by their content,
-or abstains.
+compositions and to other fragments by shared sign sequences. \citet{tyndall2012toward} assigned
+Hittite fragments to compositions, more accurately with restorations. These studies
+use a fixed set of classes and always decide; none assigns Hittite fragments to traditions, or
+abstains.\looseness=-1
 
 \paragraph{Stylometry and stemmatics.}
 Stylometry attributes a text to its author by the frequencies of habits a writer does not control
 \citep{burrows2002delta,juola2008authorship,stamatatos2009survey}; genre can mask these habits
 \citep{kestemont2012crossgenre}, and open candidate sets call for rejecting texts that fit no class
-\citep{scheirer2013openset}. Hittite spelling varies with date, school and individual
+\citep{scheirer2013openset,boriceanu2026style}. Hittite spelling varies with date, school and individual
 \citep{gordin2015scribal,weeden2011logograms,vandenhout2009dating,waal2015diplomatics}. Stemmatics
 traces the copies of one work, its \term{witnesses}, back to a lost \term{archetype} through shared
 errors \citep{maas1958textual,barbrook1998phylogeny,roos2009stemmatology,trovato2014lachmann}. A
 Hittite ritual tradition fits neither model: it is not one work with one tree of copies, Hittitology
 has rarely aimed at an \textit{Urtext} \citep[39f.]{christiansen2011methoden}, variants could arise
 from memorisation as well as copying \citep{marcuson2016memorization}, and many scribes copied and
-re-edited the texts \citep{gordin2015scribal}.
+re-edited the texts \citep{gordin2015scribal}.\looseness=-1
 
 \paragraph{Ritual and festival traditions.}
 Laroche's CTH sorted texts by genre first and by language second. Later scholarship defines a
@@ -289,7 +290,7 @@ ground truth.
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.88\linewidth]{case_cshum.pdf}
+  \includegraphics[width=0.86\linewidth]{case_cshum.pdf}
   \caption{The QTM pipeline through a worked example: the orphan \C{txtid} (filed under \CTH{\C{filed}} in TLH\textsuperscript{dig} 0.4)
     from its text to its assignment. (1) The words that count, by word category (grey: not
     counted; $\emptyset$: a sign not on the tablet). (2) Word and sign features, weighted by tf-idf.
@@ -584,7 +585,7 @@ mostly to the Kizzuwatna rituals and the Hurrian groups
 of \CTH{670} to the Hattian cult layer (\Q{rel.670.top.n} of \Q{rel.670.placed}; Appendix
 Table~\ref{tab:bins}). The tree points the same way (Section~\ref{sec:tree}). As the only class
 built from the great state festivals, it may stand for the state cult of Ḫattuša rather than for a
-Hattian origin.
+Hattian origin.\looseness=-1
 
 \paragraph{Trees of traditions.}
 The manuscripts of the rituals of the AZU priest share deity names, offering terms and Hurrian
@@ -594,7 +595,7 @@ archetype; scribes leave a weaker signal (Section~\ref{sec:groupings}). The tree
 adds the levels above: from the root it runs from groups of traditions to the tradition (the
 archetype), the composition, the manuscript (the witness) and the scribe. Like a stemma in computer-assisted stemmatology \citep{roos2009stemmatology}, it is built from
 shared features, but it records shared vocabulary, not descent: a branch says that traditions
-share what they name, not that one was copied from the other.
+share what they name, not that one was copied from the other.\looseness=-1
 
 \paragraph{Conclusion.}
 A model cannot read a broken tablet as a philologist does, but it can compare a fragment with every
@@ -602,7 +603,7 @@ manuscript of every tradition at once, abstain with a measured error when the ev
 and show the words each assignment rests on. It turns orphans into hypotheses that can be checked,
 resting mostly on the practitioners, deities and ritual objects the scribes recorded. The same tests apply to any scholarly grouping of a fragmentary corpus. Here I
 am taking a first step towards computationally aided reconstruction of Hittite
-textual histories.
+textual histories.\looseness=-1
 
 \section*{Limitations}
 The study rests on one kind of digital edition for each text, whose analyses are mostly automatic, and on lemmas
@@ -611,7 +612,7 @@ small (the smallest has \Q{trad.smallest.n} manuscripts). The traditions come fr
 the method tests them but cannot find a new one. The meaning classes rest on a model-drafted gloss
 mapping, checked against WordNet and on a sample, not in full. The candidate parallels, duplicates and joins
 are tested only on pairs the Konkordanz records; how many flagged candidates are false is not
-measured. Dates are script dates of the copies, not of the compositions, and for the small
+measured. Confounds can inflate accuracy on cuneiform \citep{chen2024classification}; here, dates are script dates of the copies, not of the compositions, and for the small
 festival groups date and tradition cannot be separated (Appendix~\ref{sec:dating}). The scribal test rests on
 \Q{S.mssofscribes2plus} signed manuscripts, most of them festival texts of the late Empire, and
 the Konkordanz's writings of scribal names were matched to \citet{gordin2015scribal} by hand.
@@ -658,7 +659,8 @@ count in both.
 \label{sec:baselines}
 Table~\ref{tab:baselines} (Section~\ref{sec:validation}) compares QTM's nearest centroid with other classifiers on the same
 \Q{E1.both.n} reference manuscripts and the same stratified \Q{B.folds}-fold split. Logistic
-regression and a linear SVM use the same tf-idf features; their regularisation strength is chosen
+regression and a linear SVM use the same tf-idf features (a multi-class SVM over tf-idf sign
+n-grams also assigns proto-cuneiform tablets to account types; \citealp{zadworny2025assignment}); their regularisation strength is chosen
 once by 3-fold cross-validation. Windows of 5, 10 and 17
 words are cut from manuscripts of at least \Q{B.windows.minwords} words. Each model leaves a window
 undecided when its top class leads the runner-up by less than a threshold set, as for QTM
@@ -770,7 +772,7 @@ their group. For these groups, date and tradition cannot be separated with the p
 Table~\ref{tab:groupings} compares the clusters with each grouping, on the manuscripts that carry
 it (17 or more legible words; classes with one manuscript left out). Spellings are sign
 sequences, words are word forms, and categories are the shares of the word categories of
-Section~\ref{sec:method}. Clustering is k-means with as many clusters as the grouping has classes, on the tf-idf rows reduced to 100 dimensions; each AMI is the mean of five runs. Genre is taken from the
+Section~\ref{sec:method}. Clustering is k-means with as many clusters as the grouping has classes, on the tf-idf rows reduced to 100 dimensions; each AMI is the mean of five runs. Testing a scholarly grouping against clusters found without labels has also been done for the sources of Genesis and Exodus \citep{yoffe2023statistical}. Genre is taken from the
 sections of the catalogue, once from TLH\textsuperscript{dig}'s CTH number and once from the number
 the Konkordanz now gives; the two agree on the section for \Q{G.konk.samesection} of
 manuscripts. Script dates are the Konkordanz's (Appendix~\ref{sec:dating}).
