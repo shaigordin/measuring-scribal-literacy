@@ -171,12 +171,13 @@ Attribution by place, date or author is a main task of machine learning for anci
 \citep{sommerschield2023survey,assael2022ithaca}. Work on cuneiform has addressed transliteration
 \citep{gordin2020reading}, translation \citep{gutherz2023translating,yavasan2025clay}, language and
 dialect identification \citep{jauhiainen2019cuneiform}, dating tablets by their shape
-\citep{kapon2024shaping} and sorting sign forms by script style \citep{yugay2024stylistic}. For
+\citep{kapon2024shaping} and sorting sign forms by script style \citep{yugay2024stylistic}. \citet{simonjetz2024reconstruction} link cuneiform fragments in the eBL dataset to known Babylonian
+compositions and to other fragments by shared sign sequences. For
 Hittite, images have been used to assign stele fragments to their cities \citep{kayikci2026stele}
 and to tell apart two scribal hands on one tablet \citep{kohmoto2025cnn}.
-\citet{simonjetz2024reconstruction} link cuneiform fragments in the eBL dataset to known Babylonian
-compositions and to other fragments by shared sign sequences. \citet{tyndall2012toward} assigned
-Hittite fragments to compositions, more accurately with restorations. These studies
+\citet{tyndall2012toward} trained a statistical classifier to assign Hittite fragments to their CTH
+compositions. It worked better when the editors' restorations were included than with the
+preserved signs alone. These studies
 use a fixed set of classes and always decide; none assigns Hittite fragments to traditions, or
 abstains.\looseness=-1
 
@@ -558,6 +559,7 @@ numbers).
 
 \begin{figure}[t]
   \centering
+  \tikzset{every picture/.append style={yscale=0.9}}%
   \input{../generated/tree_fig.tex}
   \caption{The tree of the traditions. Grey: support of each branching, the share of \Q{T.boot} resamples of the features in which it recurs (\%). Red boxes:
     orphans assigned only to the group below a branching; right column: orphans assigned to each
