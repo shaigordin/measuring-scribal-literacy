@@ -406,11 +406,11 @@ recovers the subgroups of \citet{salvini1986chs} well above chance (\Q{E3.both.a
 \begin{figure}[t]
   \centering
   \begin{tikzpicture}
-    \begin{axis}[width=\columnwidth, height=36mm, xmode=log, log basis x=10,
+    \begin{axis}[width=\columnwidth, height=33mm, xmode=log, log basis x=10,
       xtick={3,5,10,17,25,40}, xticklabels={3,5,10,17,25,40}, xmin=3, xmax=40,
       ymin=0, ymax=100, ytick={0,20,40,60,80,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
       xlabel={legible words in the fragment}, font=\footnotesize,
-      legend style={at={(0.5,-0.42)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
+      legend style={at={(0.5,-0.60)}, anchor=north, font=\scriptsize, draw=none, legend columns=2, column sep=6pt},
       legend cell align=left, grid=major, grid style={gray!20}]
       \addplot[very thick, color={rgb,255:red,176;green,74;blue,46}, mark=*, mark size=1.2pt]
         table[x=k, y=accC] {../generated/fragment_size.dat};
